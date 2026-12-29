@@ -1,0 +1,92 @@
+---
+import { SITE } from '../data/site.js';
+const year = new Date().getFullYear();
+const isBrainyWood = Astro.url.pathname.startsWith('/memory-techniques-brainywood');
+const footerContacts = isBrainyWood
+  ? SITE.contacts
+  : SITE.contacts.filter((c) => c.whatsappNumber === SITE.founder.whatsappNumber);
+---
+
+<footer class="bg-primary text-on-primary pt-12 pb-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+      <!-- Brand Summary -->
+      <div class="md:col-span-5 flex flex-col gap-3">
+        <a href="/" class="inline-flex items-center gap-3 w-fit">
+          <img
+            src={SITE.brand.logo.src}
+            alt={SITE.brand.logo.alt}
+            width="44"
+            height="44"
+            loading="lazy"
+            class="w-11 h-11 rounded-full object-contain bg-surface p-0.5"
+          />
+          <div>
+            <span class="block font-display text-lg font-bold text-white leading-tight">{SITE.name}</span>
+            <span class="block font-script-accent text-xs text-gold-bright mt-0.5">{SITE.tagline}</span>
+          </div>
+        </a>
+        <p class="text-sm text-primary-container max-w-sm leading-relaxed">
+          {SITE.certification} · Live Online Classes worldwide and Offline Classes in {SITE.address}.
+        </p>
+      </div>
+
+      <!-- Programs -->
+      <div class="md:col-span-4 flex flex-col gap-2.5">
+        <p class="text-xs font-bold uppercase tracking-wider text-gold-bright">Programs</p>
+        <ul class="flex flex-col gap-2 text-sm text-primary-container">
+          <li><a href="/handwriting-classes" class="hover:text-white transition-colors">Handwriting Improvement Classes</a></li>
+          <li><a href="/handwriting-teacher-training" class="hover:text-white transition-colors">Handwriting Teacher Training Course</a></li>
+          <li><a href="/memory-techniques-brainywood" class="hover:text-white transition-colors">BrainyWood Memory Techniques</a></li>
+          <li><a href="/vedic-maths" class="hover:text-white transition-colors">Vedic Maths Classes</a></li>
+          <li><a href="/table-tricks" class="hover:text-white transition-colors">Table Tricks Classes</a></li>
+          <li><a href="/results" class="hover:text-white transition-colors">Results &amp; Parent Reviews</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="md:col-span-3 flex flex-col gap-2.5">
+        <p class="text-xs font-bold uppercase tracking-wider text-gold-bright">Connect</p>
+        <p class="text-sm text-primary-container">{SITE.address}, India</p>
+        {footerContacts.map((c) => (
+          <a href={c.phoneHref} class="text-sm text-white hover:text-gold-bright transition-colors tabular-nums">
+            {c.name}: {c.phoneDisplay}
+          </a>
+        ))}
+        <!-- Compact White Social Icons -->
+        <div class="flex items-center gap-3 pt-2">
+          <a
+            href={SITE.socials.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook — Alpannas Creative Academy"
+            class="w-9 h-9 rounded-full border border-white/25 bg-white/10 text-white hover:bg-white hover:text-primary transition-colors flex items-center justify-center"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+            </svg>
+          </a>
+          <a
+            href={SITE.socials.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram — @alpannascreativeacademy"
+            class="w-9 h-9 rounded-full border border-white/25 bg-white/10 text-white hover:bg-white hover:text-accent transition-colors flex items-center justify-center"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-primary-container">
+      <p>© {year} {SITE.name} · {SITE.certification} · {SITE.address}</p>
+      <p class="font-script-accent text-sm text-gold-bright">{SITE.tagline}</p>
+    </div>
+  </div>
+</footer>
+

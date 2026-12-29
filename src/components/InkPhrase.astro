@@ -1,0 +1,63 @@
+---
+interface Props {
+  color?: string;
+  delay?: number;
+  variant?: 'sweep' | 'arc' | 'double';
+}
+
+const { color = '#B8127A', delay = 420, variant = 'sweep' } = Astro.props;
+---
+
+<span class="relative inline-block">
+  <span class="relative z-10"><slot /></span>
+  <svg
+    viewBox="0 0 320 20"
+    fill="none"
+    aria-hidden="true"
+    class="absolute left-0 -bottom-1.5 w-full h-3.5 sm:h-4 pointer-events-none"
+    preserveAspectRatio="none"
+  >
+    {variant === 'sweep' && (
+      <path
+        d="M3 14C78 4 214 3 317 12"
+        stroke={color}
+        stroke-width="4.5"
+        stroke-linecap="round"
+        class="ink-underline-path"
+        style={`--ink-length: 325; --ink-delay: ${delay}ms;`}
+      />
+    )}
+    {variant === 'arc' && (
+      <path
+        d="M4 15C105 2 225 4 316 14"
+        stroke={color}
+        stroke-width="4.2"
+        stroke-linecap="round"
+        class="ink-underline-path"
+        style={`--ink-length: 325; --ink-delay: ${delay}ms;`}
+      />
+    )}
+    {variant === 'double' && (
+      <>
+        <path
+          d="M3 11C90 3 220 3 317 10"
+          stroke={color}
+          stroke-width="3.6"
+          stroke-linecap="round"
+          class="ink-underline-path"
+          style={`--ink-length: 325; --ink-delay: ${delay}ms;`}
+        />
+        <path
+          d="M14 17C110 11 230 11 304 16"
+          stroke="#1C86C8"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          opacity="0.7"
+          class="ink-underline-path"
+          style={`--ink-length: 300; --ink-delay: ${delay + 180}ms;`}
+        />
+      </>
+    )}
+  </svg>
+</span>
+

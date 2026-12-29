@@ -1,0 +1,170 @@
+---
+interface Props {
+  src?: string;
+}
+
+const { src = '/audio/edu-music.mp3' } = Astro.props;
+---
+
+<audio id="intro-music" src={src} preload="auto" loop></audio>
+
+<button
+  id="music-toggle"
+  type="button"
+  aria-pressed="false"
+  aria-label="Play intro background music"
+  class="fixed bottom-5 left-4 md:bottom-6 md:left-6 z-40 inline-flex items-center justify-center gap-2 bg-primary text-white text-xs sm:text-sm font-semibold w-12 h-12 md:w-auto md:h-auto md:px-4 md:py-2.5 rounded-full shadow-editorial border border-white/15 hover:opacity-95 cursor-pointer"
+>
+  <span id="music-icon" class="material-symbols-outlined text-xl md:text-base text-gold-bright" aria-hidden="true">music_note</span>
+  <span id="music-label" class="hidden md:inline">Play Music</span>
+</button>
+
+<script is:inline>
+  (function () {
+    const audio = document.getElementById('intro-music');
+    const btn = document.getElementById('music-toggle');
+    const label = document.getElementById('music-label');
+    const icon = document.getElementById('music-icon');
+    if (!audio || !btn || !label || !icon) return;
+
+    const SESSION_KEY = 'aca_intro_played';
+    const TARGET_VOL = 0.35;
+    const INTRO_PLAY_MS = 10000;
+    const FADE_MS = 750;
+    const GESTURE_EVENTS = ['click', 'touchstart', 'scroll'];
+
+    let introTimer = null;
+    let fadeRaf = null;
+    let listenersAttached = false;
+
+    const setPlayingUI = (playing) => {
+      btn.setAttribute('aria-pressed', String(playing));
+      btn.setAttribute('aria-label', playing ? 'Mute intro background music' : 'Play intro background music');
+      label.textContent = playing ? 'Mute Music' : 'Play Music';
+      icon.textContent = playing ? 'volume_up' : 'music_note';
+    };
+
+    const clearTimers = () => {
+      if (introTimer !== null) {
+        clearTimeout(introTimer);
+        introTimer = null;
+      }
+      if (fadeRaf !== null) {
+        cancelAnimationFrame(fadeRaf);
+        fadeRaf = null;
+      }
+    };
+
+    const fadeOutAndPause = (resetToStart = false) => {
+      if (audio.paused) return;
+      clearTimers();
+      const startVol = audio.volume;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / FADE_MS, 1);
+        audio.volume = Math.max(0, startVol * (1 - progress));
+        if (progress < 1 && !audio.paused) {
+          fadeRaf = requestAnimationFrame(step);
+        } else {
+          audio.pause();
+          if (resetToStart) audio.currentTime = 0;
+          audio.volume = TARGET_VOL;
+          fadeRaf = null;
+          setPlayingUI(false);
+        }
+      };
+
+      fadeRaf = requestAnimationFrame(step);
+    };
+
+    const markPlayed = () => {
+      try {
+        sessionStorage.setItem(SESSION_KEY, '1');
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+    };
+
+    const alreadyPlayed = () => {
+      try {
+        return sessionStorage.getItem(SESSION_KEY) === '1';
+      } catch {
+        return false;
+      }
+    };
+
+    const removeGestureListeners = () => {
+      if (!listenersAttached) return;
+      listenersAttached = false;
+      GESTURE_EVENTS.forEach((evt) => {
+        window.removeEventListener(evt, onFirstGesture);
+      });
+    };
+
+    const playIntroClip = async () => {
+      clearTimers();
+      audio.volume = TARGET_VOL;
+      audio.currentTime = 0;
+      await audio.play();
+      markPlayed();
+      removeGestureListeners();
+      setPlayingUI(true);
+      introTimer = setTimeout(() => {
+        fadeOutAndPause(true);
+      }, INTRO_PLAY_MS);
+    };
+
+    function onFirstGesture(e) {
+      // If user explicitly clicked the music pill, let the button handler handle it
+      if (e && e.target && btn.contains(e.target)) {
+        removeGestureListeners();
+        return;
+      }
+      if (alreadyPlayed()) {
+        removeGestureListeners();
+        return;
+      }
+      playIntroClip().catch(() => {
+        removeGestureListeners();
+        setPlayingUI(false);
+      });
+    }
+
+    const attachGestureListeners = () => {
+      if (listenersAttached) return;
+      listenersAttached = true;
+      GESTURE_EVENTS.forEach((evt) => {
+        window.addEventListener(evt, onFirstGesture, { passive: true });
+      });
+    };
+
+    // Manual toggle pill
+    btn.addEventListener('click', async () => {
+      removeGestureListeners();
+      markPlayed();
+      clearTimers();
+      if (audio.paused) {
+        try {
+          audio.volume = TARGET_VOL;
+          await audio.play();
+          setPlayingUI(true);
+        } catch {
+          setPlayingUI(false);
+        }
+      } else {
+        fadeOutAndPause(false);
+      }
+    });
+
+    // Attempt once-per-session 2-second intro autoplay
+    if (!alreadyPlayed()) {
+      playIntroClip().catch(() => {
+        // Autoplay blocked by browser policy — wait for first gesture
+        setPlayingUI(false);
+        attachGestureListeners();
+      });
+    }
+  })();
+</script>

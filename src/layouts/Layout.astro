@@ -1,0 +1,215 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyActionBar from '../components/StickyActionBar.astro';
+import IntroMusic from '../components/IntroMusic.astro';
+import { SITE, localBusinessJsonLd } from '../data/site.js';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  canonicalPath?: string;
+  jsonLd?: object | object[];
+  preloadImage?: string;
+}
+
+const {
+  title,
+  description,
+  ogImage = SITE.heroes.home.src,
+  canonicalPath = Astro.url.pathname,
+  jsonLd,
+  preloadImage,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.url).href;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE.url).href;
+const isBrainyWood = Astro.url.pathname.startsWith('/memory-techniques-brainywood');
+const schemas = [
+  localBusinessJsonLd(isBrainyWood),
+  ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []),
+];
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href={SITE.brand.logo.src} />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+
+    <!-- Google Fonts: Fraunces, Mukta, Playwrite IN, Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Mukta:wght@400;500;600;700&family=Playwrite+IN:wght@100..400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-white"
+    >
+      Skip to main content
+    </a>
+
+    <!-- Global Scroll-Linked "Ink Trail" Reading Progress Bar -->
+    <div id="ink-progress" class="ink-progress-bar" aria-hidden="true"></div>
+
+    <Header />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <StickyActionBar />
+    <IntroMusic />
+
+    <script is:inline>
+      (function () {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const progressBar = document.getElementById('ink-progress');
+
+        // 1. Add Ruled-Line Divider under section h2 headings across all 7 pages
+        document.querySelectorAll('main section:not(:first-of-type) h2').forEach((h2) => {
+          if (!h2.classList.contains('reveal') && !h2.closest('.hero-enter')) {
+            h2.classList.add('reveal');
+          }
+          if (!h2.nextElementSibling || !h2.nextElementSibling.classList.contains('ruled-divider')) {
+            const line = document.createElement('span');
+            line.className = 'ruled-divider';
+            if (h2.closest('.text-center')) line.classList.add('is-centered');
+            line.setAttribute('aria-hidden', 'true');
+            h2.insertAdjacentElement('afterend', line);
+          }
+        });
+
+        // 2. Global Scroll-Reveal (spring cascade cards, headings, ruled dividers, FAQs)
+        const targets = document.querySelectorAll('.reveal, .ruled-divider');
+        if (targets.length) {
+          if (reduced || !('IntersectionObserver' in window)) {
+            targets.forEach((el) => el.classList.add('is-visible'));
+          } else {
+            const io = new IntersectionObserver(
+              (entries, obs) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+            );
+            targets.forEach((el) => io.observe(el));
+          }
+        }
+
+        // 3. Global Count-Up Stats with Bounce-Settle
+        const counters = document.querySelectorAll('[data-count-target]');
+        if (counters.length && !reduced && 'IntersectionObserver' in window) {
+          const animateOne = (el) => {
+            if (el.dataset.counted === '1') return;
+            el.dataset.counted = '1';
+            const target = Number(el.dataset.countTarget || 0);
+            const suffix = el.dataset.countSuffix || '';
+            const duration = 1200;
+            const start = performance.now();
+
+            const frame = (now) => {
+              const t = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - t, 3);
+              el.textContent = Math.round(target * eased).toLocaleString('en-US') + suffix;
+              if (t < 1) {
+                requestAnimationFrame(frame);
+              } else {
+                el.textContent = target.toLocaleString('en-US') + suffix;
+                el.classList.add('stat-pop');
+              }
+            };
+            requestAnimationFrame(frame);
+          };
+
+          const countIO = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  animateOne(entry.target);
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.25 }
+          );
+          counters.forEach((el) => countIO.observe(el));
+        }
+
+        // 4. Scroll-Linked "Ink Trail" Progress Bar + Desktop Subtle Parallax
+        if (!reduced) {
+          const isDesktop = () => window.innerWidth >= 1024;
+          const parallaxEls = document.querySelectorAll('[data-parallax]');
+          let ticking = false;
+
+          const updateScrollEffects = () => {
+            const scrollY = window.scrollY || window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (progressBar && docHeight > 0) {
+              const pct = Math.min(Math.max(scrollY / docHeight, 0), 1);
+              progressBar.style.transform = `scaleX(${pct})`;
+            }
+
+            if (isDesktop() && parallaxEls.length && scrollY < 1100) {
+              parallaxEls.forEach((el) => {
+                const speed = Number(el.dataset.parallax || 0.08);
+                el.style.transform = `translate3d(0, ${(scrollY * speed).toFixed(1)}px, 0)`;
+              });
+            } else if (parallaxEls.length && !isDesktop()) {
+              parallaxEls.forEach((el) => {
+                el.style.transform = '';
+              });
+            }
+            ticking = false;
+          };
+
+          window.addEventListener(
+            'scroll',
+            () => {
+              if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(updateScrollEffects);
+              }
+            },
+            { passive: true }
+          );
+          updateScrollEffects();
+        }
+      })();
+    </script>
+  </body>
+</html>
+

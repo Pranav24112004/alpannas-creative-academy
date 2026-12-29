@@ -1,0 +1,70 @@
+---
+interface FaqItem {
+  q: string;
+  a: string;
+}
+interface Props {
+  title?: string;
+  subtitle?: string;
+  items: FaqItem[];
+}
+
+const {
+  title = 'Frequently Asked Questions',
+  subtitle = 'Clear answers to help parents and educators plan with confidence.',
+  items,
+} = Astro.props;
+---
+
+<section class="bg-surface-alt py-16 lg:py-20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+    <div class="text-center max-w-2xl mx-auto">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary">{title}</h2>
+      <p class="text-base text-on-surface-variant mt-2">{subtitle}</p>
+    </div>
+
+    <div class="faq-list flex flex-col gap-3">
+      {items.map((item, idx) => (
+        <div
+          class="faq-item reveal bg-surface rounded-2xl border border-outline-variant shadow-sm overflow-hidden"
+          data-open={idx === 0 ? 'true' : 'false'}
+          style={`--reveal-delay: ${idx * 65}ms;`}
+        >
+          <button
+            type="button"
+            class="faq-trigger w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left cursor-pointer font-display text-base sm:text-lg font-bold text-primary hover:text-accent transition-colors"
+            aria-expanded={idx === 0 ? 'true' : 'false'}
+          >
+            <span>{item.q}</span>
+            <span class="faq-plus w-7 h-7 rounded-full bg-surface-blush text-accent inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-lg">add</span>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <div class="px-5 sm:px-6 pb-5 pt-0 text-sm sm:text-base text-on-surface-variant leading-relaxed border-t border-outline-variant/50">
+                <p class="pt-4">{item.a}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('.faq-item').forEach((item) => {
+      if (item.dataset.bound === '1') return;
+      item.dataset.bound = '1';
+      const trigger = item.querySelector('.faq-trigger');
+      if (!trigger) return;
+      trigger.addEventListener('click', () => {
+        const isOpen = item.dataset.open === 'true';
+        item.dataset.open = isOpen ? 'false' : 'true';
+        trigger.setAttribute('aria-expanded', String(!isOpen));
+      });
+    });
+  })();
+</script>

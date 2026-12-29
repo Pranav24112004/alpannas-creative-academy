@@ -1,0 +1,154 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContactSection from '../components/ContactSection.astro';
+import InkPhrase from '../components/InkPhrase.astro';
+import { SITE, GALLERIES, FAQS, faqJsonLd, waLink } from '../data/site.js';
+
+const audience = [
+  { title: 'Aspiring Educators & Homemakers', desc: 'Start flexible handwriting batches from home or online.', icon: 'home_work' },
+  { title: 'School Teachers & Tutors', desc: 'Add a specialized, high-impact skill to your existing teaching.', icon: 'school' },
+  { title: 'Academy & Tuition Owners', desc: "Expand your center's offerings with a structured curriculum.", icon: 'domain' },
+];
+
+const pillars = [
+  { num: '01', title: 'Script Methodology', desc: 'Step-by-step teaching flow for English Cursive, Print, MR Script, Lucid, Hindi (हिन्दी लेखन), and Marathi (मराठी लेखन).' },
+  { num: '02', title: 'Grip, Posture & Diagnosis', desc: 'Spot common pencil-grip, slant, spacing, and pressure mistakes early — and fix them gently.' },
+  { num: '03', title: 'Speed Without Losing Neatness', desc: 'Structured rhythm and timed practice drills that prepare school students for exams.' },
+  { num: '04', title: 'Running Your Own Batches', desc: 'Lesson pacing, progress tracking, parent communication, and habits for Online Classes & Offline Classes.' },
+];
+---
+
+<Layout
+  title="Govt. Certified Handwriting Teacher Training Course | Alpannas Creative Academy"
+  description="Become a certified handwriting trainer with 50+ Teachers Trained. Learn all 6 scripts, grip diagnosis, speed drills & batch guidance in live Online Classes or Offline Classes in Pune."
+  ogImage={SITE.heroes.teacherTraining.src}
+  preloadImage={SITE.heroes.teacherTraining.src}
+  jsonLd={faqJsonLd(FAQS.teacherTraining)}
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-surface pt-10 pb-16 lg:pt-14 lg:pb-20">
+    <span class="ink-dot-a hidden sm:block absolute top-14 left-[5%] w-3 h-3 rounded-full bg-gold/25 pointer-events-none" aria-hidden="true"></span>
+    <span class="ink-dot-b hidden lg:block absolute bottom-12 right-[6%] w-3.5 h-3.5 rounded-full bg-accent/20 pointer-events-none" aria-hidden="true"></span>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="hero-enter lg:col-span-6 flex flex-col gap-5">
+        <span class="inline-flex items-center gap-1.5 self-start px-3.5 py-1 rounded-full bg-gold-container text-on-gold-container text-xs font-bold uppercase tracking-wider">
+          <span class="material-symbols-outlined text-sm text-gold" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">workspace_premium</span>
+          Govt. Certified · 50+ Teachers Trained
+        </span>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold text-primary leading-[1.08] text-balance">
+          Handwriting Improvement <InkPhrase variant="double" color="#D97706">Teacher Training</InkPhrase> Course
+        </h1>
+        <p class="text-base sm:text-lg text-on-surface-variant leading-relaxed">
+          Learn proven, structured methodology to diagnose grip, posture, and letter formation — and start teaching certified handwriting classes online or offline.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-1">
+          <a
+            href={waLink("Hello Alpana Ma'am, I would like to enquire about the Handwriting Teacher Training Course.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wa-pulse inline-flex items-center gap-2 bg-accent text-on-accent text-sm sm:text-base font-semibold px-7 py-3.5 rounded-full shadow-editorial hover:opacity-95 transition-opacity"
+          >
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">chat</span>
+            <span>Enquire on WhatsApp</span>
+          </a>
+          <a href="#curriculum" class="text-sm sm:text-base font-bold text-primary border-b-2 border-primary pb-0.5 hover:text-accent hover:border-accent transition-colors">
+            What You'll Learn →
+          </a>
+        </div>
+        <p class="text-sm font-medium text-on-surface-variant">
+          Direct Mentoring by {SITE.founder.name} · Flexible Online &amp; Offline Batches
+        </p>
+      </div>
+
+      <div class="lg:col-span-6" data-parallax="0.06">
+        <div class="hero-settle rounded-3xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
+          <img
+            src={SITE.heroes.teacherTraining.src}
+            alt={SITE.heroes.teacherTraining.alt}
+            width={SITE.heroes.teacherTraining.width}
+            height={SITE.heroes.teacherTraining.height}
+            fetchpriority="high"
+            class="w-full h-auto aspect-[16/9] object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who This Is For -->
+  <section class="bg-surface-alt py-16 lg:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-accent">Built For You</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary mt-1">Who This Course Is For</h2>
+        <p class="text-base text-on-surface-variant mt-2">
+          Designed for educators and learners ready to build a meaningful, structured handwriting practice.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {audience.map((item, idx) => (
+          <div class="reveal card-lift bg-surface rounded-2xl p-6 shadow-card border border-outline-variant flex flex-col gap-3" style={`--reveal-delay: ${idx * 80}ms;`}>
+            <span class="w-12 h-12 rounded-2xl bg-primary-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl" aria-hidden="true">{item.icon}</span>
+            </span>
+            <h3 class="font-display text-xl font-bold text-primary">{item.title}</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What You Will Learn -->
+  <section id="curriculum" class="bg-surface py-16 lg:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-secondary-text">4 Core Pillars</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary mt-1">What You Will Learn</h2>
+        <p class="text-base text-on-surface-variant mt-2">
+          Four practical pillars covering script precision, student diagnosis, speed drills, and running your own batches.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {pillars.map((p, idx) => (
+          <div class="reveal card-lift bg-surface-alt rounded-2xl p-6 sm:p-8 border border-outline-variant flex flex-col gap-2.5" style={`--reveal-delay: ${(idx % 2) * 80}ms;`}>
+            <span class="font-display text-3xl font-bold text-accent leading-none">{p.num}</span>
+            <h3 class="font-display text-xl font-bold text-primary">{p.title}</h3>
+            <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Trainee Cohort Gallery -->
+  <section class="bg-surface-blush py-16 lg:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-accent">Community</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary mt-1">50+ Teachers Trained Across India &amp; Beyond</h2>
+        <p class="text-base text-on-surface-variant mt-2">
+          Live interactive mentoring cohorts with personal practice sheet evaluation from {SITE.founder.name}.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {GALLERIES.teacherTraining.map((img, idx) => (
+          <figure class="reveal card-lift rounded-2xl overflow-hidden shadow-card border border-outline-variant bg-surface" style={`--reveal-delay: ${(idx % 3) * 70}ms;`}>
+            <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-auto aspect-[16/10] object-cover" />
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FaqAccordion items={FAQS.teacherTraining} />
+
+  <ContactSection
+    heading="Ready to become a certified handwriting trainer?"
+    subheading="Speak directly with Alpana Daga to know upcoming Teacher Training batch timings."
+    message="Hello Alpana Ma'am, I would like to enquire about the Handwriting Teacher Training Course."
+  />
+</Layout>
+

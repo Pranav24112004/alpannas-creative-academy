@@ -1,0 +1,532 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm Notebook & Ink Color Palette */
+  --color-primary: #0b3d91;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #dbeafe;
+  --color-on-primary-container: #0b3d91;
+
+  --color-accent: #b8127a;
+  --color-on-accent: #ffffff;
+  --color-accent-soft: #fce7f3;
+
+  --color-secondary: #1c86c8;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #e0f2fe;
+  --color-secondary-text: #0f6299;
+
+  --color-surface: #fdfdff;
+  --color-surface-alt: #fbf8f3;
+  --color-surface-blush: #fdf2f8;
+  --color-on-surface: #13223b;
+  --color-on-surface-variant: #475569;
+
+  --color-outline: #94a3b8;
+  --color-outline-variant: #d9e2f0;
+
+  --color-gold: #d97706;
+  --color-gold-bright: #fbbf24;
+  --color-gold-container: #fef3c7;
+  --color-on-gold-container: #92400e;
+
+  --color-whatsapp: #15803d;
+  --color-whatsapp-bright: #16a34a;
+  --color-whatsapp-surface: #f0fdf4;
+  --color-on-whatsapp: #ffffff;
+
+  --color-facebook: #1877f2;
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-headline: "Fraunces", Georgia, serif;
+  --font-title: "Fraunces", Georgia, serif;
+  --font-body: "Mukta", system-ui, -apple-system, sans-serif;
+  --font-label: "Mukta", system-ui, -apple-system, sans-serif;
+  --font-script: "Playwrite IN", cursive;
+
+  /* Spacing & Shadows */
+  --shadow-editorial: 0 18px 45px -18px rgba(11, 61, 145, 0.16);
+  --shadow-card: 0 10px 30px -14px rgba(11, 61, 145, 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  -webkit-font-smoothing: antialiased;
+}
+
+.notebook-rule {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    #c9daf2 27px,
+    #c9daf2 28px
+  );
+}
+
+.letter-rule {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    #e2ecfa 31px,
+    #e2ecfa 32px
+  );
+}
+
+.shadow-editorial {
+  box-shadow: var(--shadow-editorial);
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+.font-script-accent {
+  font-family: var(--font-script);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Ensure active pill tabs always keep crisp contrast on hover */
+[role="tab"][aria-selected="true"],
+[role="tab"][aria-selected="true"]:hover {
+  background-color: #b8127a;
+  color: #ffffff;
+}
+
+[role="tab"][aria-selected="false"]:hover {
+  color: #0b3d91;
+}
+
+/* ============================================================
+   Handcrafted "Warm Notebook & Ink" Motion System
+   GPU-composited properties only (transform, opacity, clip-path, stroke-dashoffset)
+   ============================================================ */
+
+/* 1. Top Scroll-Linked "Ink Trail" Reading Progress Bar */
+.ink-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0b3d91 0%, #1c86c8 45%, #b8127a 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 2. "Fountain Pen Ink" Hero Choreography */
+@keyframes heroInkMask {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: none;
+  }
+}
+
+@keyframes heroOrganicSettle {
+  from {
+    opacity: 0;
+    transform: scale(1.04) rotate(-0.8deg) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes inkDraw {
+  from {
+    stroke-dashoffset: var(--ink-length, 325);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: heroInkMask 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--hero-delay, 0ms);
+}
+
+/* Stagger direct children inside hero text column containers (not h1/p/div item rows) */
+div.hero-enter.flex.flex-col > * {
+  opacity: 0;
+  animation: heroInkMask 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+div.hero-enter.flex.flex-col > *:nth-child(1) { animation-delay: 40ms; }
+div.hero-enter.flex.flex-col > *:nth-child(2) { animation-delay: 130ms; }
+div.hero-enter.flex.flex-col > *:nth-child(3) { animation-delay: 220ms; }
+div.hero-enter.flex.flex-col > *:nth-child(4) { animation-delay: 300ms; }
+div.hero-enter.flex.flex-col > *:nth-child(5) { animation-delay: 370ms; }
+div.hero-enter.flex.flex-col > *:nth-child(6) { animation-delay: 430ms; }
+
+div.hero-enter.flex.flex-col {
+  opacity: 1;
+  animation: none;
+}
+
+.hero-settle {
+  opacity: 0;
+  animation: heroOrganicSettle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 110ms forwards;
+}
+
+.ink-underline-path {
+  stroke-dasharray: var(--ink-length, 325);
+  stroke-dashoffset: var(--ink-length, 325);
+  animation: inkDraw 0.95s cubic-bezier(0.65, 0, 0.35, 1) var(--ink-delay, 420ms) forwards;
+}
+
+/* 3. Ambient Floating Ink Dots / Sparkles */
+@keyframes inkDriftA {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6px, -10px) scale(1.12); }
+}
+
+@keyframes inkDriftB {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-8px, 8px) scale(0.92); }
+}
+
+.ink-dot-a {
+  animation: inkDriftA 7.5s ease-in-out infinite;
+}
+
+.ink-dot-b {
+  animation: inkDriftB 9.2s ease-in-out infinite;
+}
+
+/* 4. Ruled-Line Divider Draw */
+.ruled-divider {
+  display: block;
+  width: 68px;
+  height: 3px;
+  margin-top: 0.65rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #0b3d91 0%, #b8127a 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+.text-center .ruled-divider,
+.ruled-divider.is-centered {
+  margin-left: auto;
+  margin-right: auto;
+  transform-origin: center center;
+}
+
+.is-visible .ruled-divider,
+.ruled-divider.is-visible {
+  transform: scaleX(1);
+}
+
+/* 5. Staggered Card Cascade with Spring Ease */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px) scale(0.97);
+  transition:
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  will-change: auto;
+}
+
+/* 6. Interactive Card Spotlight & Lift (-4px + border-ink glow + inner image zoom) */
+.card-lift,
+.review-card {
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-lift img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover,
+  .review-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 20px 40px -18px rgba(11, 61, 145, 0.24),
+      0 0 0 1px rgba(184, 18, 122, 0.28);
+    border-color: rgba(184, 18, 122, 0.4);
+  }
+
+  .card-lift:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* 7. Smooth Pill Hover for CTA & Social Buttons */
+a[class*="rounded-full"][class*="px-"],
+button[class*="rounded-full"][class*="px-"] {
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a[class*="rounded-full"][class*="px-"]:hover,
+  button[class*="rounded-full"][class*="px-"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -10px rgba(11, 61, 145, 0.28);
+  }
+}
+
+a[class*="rounded-full"][class*="px-"]:active,
+button[class*="rounded-full"][class*="px-"]:active {
+  transform: translateY(0);
+}
+
+/* 8. Calm Breathing Halo on Primary WhatsApp CTAs (~5s) */
+@keyframes waBreathingHalo {
+  0%, 72%, 100% {
+    box-shadow: 0 0 0 0 rgba(184, 18, 122, 0);
+  }
+  84% {
+    box-shadow: 0 0 0 10px rgba(184, 18, 122, 0.22);
+  }
+  96% {
+    box-shadow: 0 0 0 16px rgba(184, 18, 122, 0);
+  }
+}
+
+@keyframes waGreenHalo {
+  0%, 72%, 100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+  }
+  84% {
+    box-shadow: 0 0 0 8px rgba(22, 163, 74, 0.24);
+  }
+  96% {
+    box-shadow: 0 0 0 14px rgba(22, 163, 74, 0);
+  }
+}
+
+.wa-pulse {
+  animation: waBreathingHalo 5s ease-out infinite;
+}
+
+.wa-pulse-green {
+  animation: waGreenHalo 5.2s ease-out 1.5s infinite;
+}
+
+/* 9. Stats Counter Bounce-Settle */
+@keyframes statPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.stat-pop {
+  display: inline-block;
+  animation: statPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 10. Smooth CSS Grid Accordion */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item[data-open="true"] .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-plus {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item[data-open="true"] .faq-plus {
+  transform: rotate(45deg);
+}
+
+/* 11. Subtle Parallax Wrapper (desktop only via JS) */
+[data-parallax] {
+  will-change: transform;
+}
+
+/* 12. Custom Map Pulsing Pins & Subtle Flight Arcs */
+@keyframes mapPinPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+.map-pin-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapPinPulse 2.6s ease-out infinite;
+}
+
+.map-pin-ring-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapPinPulse 3.2s ease-out infinite;
+}
+
+@keyframes inkArcFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.map-flight-arc {
+  stroke-dasharray: 4 8;
+  animation: inkArcFlow 4s linear infinite;
+}
+
+.map-pin-btn {
+  cursor: pointer;
+  outline: none;
+}
+
+.map-pin-btn .map-pin-core {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.map-pin-btn:hover .map-pin-core,
+.map-pin-btn:focus-visible .map-pin-core,
+.map-pin-btn[data-active="true"] .map-pin-core {
+  transform: scale(1.38);
+}
+
+/* ============================================================
+   Accessibility: Gracefully Disable All Motion When Requested
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .map-pin-ring,
+  .map-pin-ring-slow,
+  .map-flight-arc {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ink-progress-bar {
+    display: none !important;
+  }
+
+  .hero-enter,
+  .hero-enter > *,
+  .hero-settle,
+  .ink-dot-a,
+  .ink-dot-b,
+  .wa-pulse,
+  .wa-pulse-green,
+  .stat-pop {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+
+  .ink-underline-path {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+
+  .ruled-divider {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .card-lift,
+  .card-lift img,
+  .review-card,
+  .card-lift:hover,
+  .card-lift:hover img,
+  .review-card:hover,
+  .faq-panel,
+  .faq-plus,
+  a[class*="rounded-full"][class*="px-"]:hover,
+  button[class*="rounded-full"][class*="px-"]:hover {
+    transform: none !important;
+    transition: none !important;
+    box-shadow: none;
+  }
+}

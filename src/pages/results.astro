@@ -1,0 +1,193 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BeforeAfterSlider from '../components/BeforeAfterSlider.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import ContactSection from '../components/ContactSection.astro';
+import VideoCard from '../components/VideoCard.astro';
+import InkPhrase from '../components/InkPhrase.astro';
+import { SITE, BEFORE_AFTER_PAIRS, REVIEWS, VIDEOS } from '../data/site.js';
+
+const showcaseVideos = [
+  VIDEOS.handwriting[0],
+  VIDEOS.handwriting[1],
+  VIDEOS.handwriting[2],
+  VIDEOS.brainywood[0],
+  VIDEOS.vedicMaths[0],
+  VIDEOS.tables[0],
+];
+---
+
+<Layout
+  title="Results & Parent Reviews | Alpannas Creative Academy"
+  description="Explore real before-and-after student handwriting transformations, video stories, and verified WhatsApp parent reviews from Alpannas Creative Academy."
+  ogImage={BEFORE_AFTER_PAIRS[0].after}
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-surface pt-10 pb-14 lg:pt-14 lg:pb-16 border-b border-outline-variant/60">
+    <span class="ink-dot-a hidden sm:block absolute top-10 left-[8%] w-3 h-3 rounded-full bg-accent/20 pointer-events-none" aria-hidden="true"></span>
+    <span class="ink-dot-b hidden sm:block absolute bottom-10 right-[10%] w-3.5 h-3.5 rounded-full bg-secondary/25 pointer-events-none" aria-hidden="true"></span>
+    <div class="hero-enter relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center gap-4">
+      <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-surface-blush text-accent text-xs font-bold uppercase tracking-wider">
+        1,000+ Students Trained · 50+ Teachers Trained
+      </span>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-primary leading-[1.08] max-w-3xl text-balance">
+        Real <InkPhrase variant="double">Student Results</InkPhrase> &amp; Parent Stories
+      </h1>
+      <p class="text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
+        Visible handwriting transformations, student experiences, and genuine parent feedback from learners across Online Classes worldwide and Offline Classes in {SITE.address}.
+      </p>
+    </div>
+  </section>
+
+  <!-- Before & After Gallery -->
+  <section id="before-after" class="bg-surface-alt py-16 lg:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-accent">Interactive Comparison</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary mt-1">Before &amp; After Notebook Transformations</h2>
+        <p class="text-base text-on-surface-variant mt-2">
+          Drag the center handle on each notebook to compare student writing before and after guided training.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {BEFORE_AFTER_PAIRS.map((pair, idx) => (
+          <div class="reveal" style={`--reveal-delay: ${(idx % 2) * 80}ms;`}>
+            <BeforeAfterSlider {...pair} priority={idx === 0} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos -->
+  <section id="videos" class="bg-surface py-16 lg:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-secondary-text">Video Stories</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary mt-1">Hear Directly From Students &amp; Parents</h2>
+        <p class="text-base text-on-surface-variant mt-2">
+          Moments from online learners, Offline Classes in {SITE.address}, competitions, and math &amp; memory sessions.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {showcaseVideos.map((vid, idx) => (
+          <div class="reveal card-lift rounded-2xl" style={`--reveal-delay: ${(idx % 3) * 80}ms;`}>
+            <VideoCard {...vid} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Reviews Masonry Grid -->
+  <section id="reviews" class="bg-surface-blush py-16 lg:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-whatsapp">Parent Feedback</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary mt-1">Real Words From Parents &amp; Teachers</h2>
+          <p class="text-sm sm:text-base text-on-surface-variant mt-1.5">
+            Authentic parent messages shared directly with {SITE.founder.name} on WhatsApp.
+          </p>
+        </div>
+
+        <!-- Platform Filter Pills -->
+        <div class="inline-flex flex-wrap p-1 bg-surface rounded-full border border-outline-variant gap-1 self-start" role="group" aria-label="Filter reviews by platform">
+          <button type="button" data-filter="all" class="review-filter px-4 py-2 rounded-full bg-accent text-on-accent text-xs sm:text-sm font-semibold cursor-pointer transition-colors">
+            All ({REVIEWS.length})
+          </button>
+          <button type="button" data-filter="google" class="review-filter px-4 py-2 rounded-full bg-transparent text-primary text-xs sm:text-sm font-semibold hover:bg-surface-alt cursor-pointer transition-colors">
+            Google Reviews
+          </button>
+          <button type="button" data-filter="whatsapp" class="review-filter px-4 py-2 rounded-full bg-transparent text-primary text-xs sm:text-sm font-semibold hover:bg-surface-alt cursor-pointer transition-colors">
+            WhatsApp ({REVIEWS.length})
+          </button>
+          <button type="button" data-filter="facebook" class="review-filter px-4 py-2 rounded-full bg-transparent text-primary text-xs sm:text-sm font-semibold hover:bg-surface-alt cursor-pointer transition-colors">
+            Facebook
+          </button>
+        </div>
+      </div>
+
+      <!-- Masonry-style Grid -->
+      <div id="reviews-grid" class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+        {REVIEWS.map((review, idx) => (
+          <div class="reveal break-inside-avoid" style={`--reveal-delay: ${(idx % 3) * 80}ms;`}>
+            <ReviewCard {...review} />
+          </div>
+        ))}
+      </div>
+
+      <!-- Honest Empty State for platforms without imported reviews yet -->
+      <div id="reviews-empty" hidden class="bg-surface rounded-2xl border border-outline-variant p-8 sm:p-10 text-center max-w-2xl mx-auto shadow-card">
+        <span class="material-symbols-outlined text-4xl text-outline mb-2" aria-hidden="true">rate_review</span>
+        <p id="reviews-empty-title" class="font-display text-xl font-bold text-primary">No reviews added for this platform yet</p>
+        <p class="text-sm text-on-surface-variant mt-2 leading-relaxed">
+          We only publish real, verified parent messages — never placeholder reviews. You can read all 7 genuine WhatsApp parent messages above, or visit our official Facebook page directly.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
+          <button type="button" id="reset-reviews-filter" class="px-5 py-2.5 rounded-full bg-primary text-on-primary text-sm font-semibold cursor-pointer">
+            View WhatsApp Reviews
+          </button>
+          <a
+            href={SITE.socials.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-full border border-primary text-primary text-sm font-semibold hover:bg-surface-alt transition-colors"
+          >
+            Visit Facebook Page →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection
+    heading="Want to see similar progress for your child — or train to become a certified teacher?"
+    subheading="Reach out directly to Alpana Daga for upcoming batch timings."
+  />
+
+  <script is:inline>
+    (function () {
+      const buttons = document.querySelectorAll('.review-filter');
+      const cards = document.querySelectorAll('#reviews-grid .review-card');
+      const grid = document.getElementById('reviews-grid');
+      const empty = document.getElementById('reviews-empty');
+      const emptyTitle = document.getElementById('reviews-empty-title');
+      const resetBtn = document.getElementById('reset-reviews-filter');
+
+      const applyFilter = (filter) => {
+        buttons.forEach((btn) => {
+          const active = btn.dataset.filter === filter;
+          btn.classList.toggle('bg-accent', active);
+          btn.classList.toggle('text-on-accent', active);
+          btn.classList.toggle('bg-transparent', !active);
+          btn.classList.toggle('text-primary', !active);
+          btn.classList.toggle('hover:bg-surface-alt', !active);
+        });
+
+        let visible = 0;
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.platform === filter;
+          const wrap = card.parentElement;
+          if (wrap) wrap.hidden = !match;
+          if (match) visible += 1;
+        });
+
+        if (grid) grid.hidden = visible === 0;
+        if (empty) {
+          empty.hidden = visible > 0;
+          if (emptyTitle && visible === 0) {
+            emptyTitle.textContent =
+              filter === 'google'
+                ? 'Verified Google Reviews coming soon'
+                : 'Visit our Facebook page for recommendations';
+          }
+        }
+      };
+
+      buttons.forEach((btn) => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+      if (resetBtn) resetBtn.addEventListener('click', () => applyFilter('whatsapp'));
+    })();
+  </script>
+</Layout>
+

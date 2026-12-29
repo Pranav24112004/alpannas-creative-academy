@@ -1,0 +1,330 @@
+---
+const locations = [
+  { id: 'pune', name: 'Pune, India', type: 'Offline & Online Hub', group: 'hub', lat: 18.5204, lon: 73.8567, color: '#B8127A' },
+  { id: 'mumbai', name: 'Mumbai', type: 'Online Classes', group: 'india', lat: 19.076, lon: 72.8777, color: '#0B3D91' },
+  { id: 'bangalore', name: 'Bangalore', type: 'Online Classes', group: 'india', lat: 12.9716, lon: 77.5946, color: '#0B3D91' },
+  { id: 'chennai', name: 'Chennai', type: 'Online Classes', group: 'india', lat: 13.0827, lon: 80.2707, color: '#0B3D91' },
+  { id: 'kolkata', name: 'Kolkata', type: 'Online Classes', group: 'india', lat: 22.5726, lon: 88.3639, color: '#0B3D91' },
+  { id: 'himachal', name: 'Himachal Pradesh', type: 'Online Classes', group: 'india', lat: 31.1048, lon: 77.1734, color: '#0B3D91' },
+  { id: 'raichur', name: 'Raichur', type: 'Online Classes', group: 'india', lat: 16.212, lon: 77.3439, color: '#0B3D91' },
+  { id: 'nanded', name: 'Nanded', type: 'Online Classes', group: 'india', lat: 19.1383, lon: 77.321, color: '#0B3D91' },
+  { id: 'usa', name: 'USA', type: 'Online Classes', group: 'intl', lat: 41.8781, lon: -87.6298, color: '#1C86C8' },
+  { id: 'norway', name: 'Norway', type: 'Online Classes', group: 'intl', lat: 59.9139, lon: 10.7522, color: '#1C86C8' },
+  { id: 'uae', name: 'Dubai, UAE', type: 'Online Classes', group: 'intl', lat: 25.2048, lon: 55.2708, color: '#1C86C8' },
+  { id: 'singapore', name: 'Singapore', type: 'Online Classes', group: 'intl', lat: 1.3521, lon: 103.8198, color: '#1C86C8' },
+  { id: 'myanmar', name: 'Myanmar', type: 'Online Classes', group: 'intl', lat: 16.8661, lon: 96.1951, color: '#1C86C8' },
+  { id: 'australia', name: 'Australia', type: 'Online Classes', group: 'intl', lat: -33.8688, lon: 151.2093, color: '#1C86C8' },
+];
+---
+
+<div class="global-globe-widget flex flex-col gap-5" data-locations={JSON.stringify(locations)}>
+  <!-- Static CLS-safe 3D Globe Container -->
+  <div
+    class="relative rounded-3xl border border-outline-variant shadow-editorial p-4 sm:p-6 overflow-hidden flex flex-col items-center justify-center"
+    style="background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FBF8F3 62%, #EEF3FA 100%);"
+  >
+    <div class="relative w-full max-w-[380px] aspect-square mx-auto flex items-center justify-center">
+      <!-- Soft fallback halo while WebGL initializes -->
+      <div
+        class="absolute inset-6 rounded-full pointer-events-none"
+        style="background: radial-gradient(circle at 38% 35%, #FFFFFF 0%, #E7EEF8 65%, #D5E1F2 100%); box-shadow: inset 0 -18px 36px rgba(11,61,145,0.08);"
+        aria-hidden="true"
+      ></div>
+
+      <canvas
+        class="globe-canvas relative z-10 w-full h-full cursor-grab active:cursor-grabbing touch-none"
+        aria-label="Interactive 3D dotted globe showing Alpannas Creative Academy students in Pune, across India, and worldwide."
+      ></canvas>
+    </div>
+
+    <!-- Active Selection Badge -->
+    <div
+      class="globe-badge relative z-20 mt-2 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-outline-variant shadow-sm text-xs sm:text-sm"
+      role="status"
+      aria-live="polite"
+    >
+      <span class="globe-badge-dot w-2.5 h-2.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+      <span class="globe-badge-name font-display font-bold text-primary">Pune, India</span>
+      <span class="text-outline" aria-hidden="true">•</span>
+      <span class="globe-badge-type font-medium text-on-surface-variant">Offline &amp; Online Hub</span>
+    </div>
+
+    <p class="mt-2 text-[11px] font-medium text-on-surface-variant/80">
+      Drag globe to spin or tap any location below
+    </p>
+  </div>
+
+  <!-- Legend -->
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-primary">
+    <span class="inline-flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-accent ring-2 ring-accent/25 shrink-0" aria-hidden="true"></span>
+      <span>Pune (Offline &amp; Online Hub)</span>
+    </span>
+    <span class="inline-flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-primary ring-2 ring-primary/20 shrink-0" aria-hidden="true"></span>
+      <span>India Cities (Online)</span>
+    </span>
+    <span class="inline-flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-secondary ring-2 ring-secondary/25 shrink-0" aria-hidden="true"></span>
+      <span>Global Online Students</span>
+    </span>
+  </div>
+
+  <!-- Interactive Chips -->
+  <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Focus a student location on the globe">
+    {locations.map((loc) => (
+      <button
+        type="button"
+        data-globe-chip={loc.id}
+        data-active={loc.id === 'pune' ? 'true' : 'false'}
+        class={`globe-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+          loc.id === 'pune'
+            ? 'bg-accent text-white border-accent shadow-sm'
+            : 'bg-surface border-outline-variant text-on-surface hover:border-primary/40 hover:text-primary'
+        }`}
+      >
+        <span
+          class="w-1.5 h-1.5 rounded-full shrink-0"
+          style={`background-color: ${loc.id === 'pune' ? '#FFFFFF' : loc.color};`}
+          aria-hidden="true"
+        ></span>
+        <span>{loc.id === 'pune' ? 'Pune (Hub)' : loc.name}</span>
+      </button>
+    ))}
+  </div>
+</div>
+
+<script>
+  import createGlobe from 'cobe';
+
+  type Loc = {
+    id: string;
+    name: string;
+    type: string;
+    group: 'hub' | 'india' | 'intl';
+    lat: number;
+    lon: number;
+    color: string;
+  };
+
+  const hexToRgb = (hex: string): [number, number, number] => {
+    const clean = hex.replace('#', '');
+    return [
+      parseInt(clean.slice(0, 2), 16) / 255,
+      parseInt(clean.slice(2, 4), 16) / 255,
+      parseInt(clean.slice(4, 6), 16) / 255,
+    ];
+  };
+
+  const locationToAngles = (lat: number, lon: number): [number, number] => [
+    Math.PI - ((lon * Math.PI) / 180 - Math.PI / 2),
+    (lat * Math.PI) / 180,
+  ];
+
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('.global-globe-widget').forEach((root) => {
+    if (root.dataset.initialized === '1') return;
+    root.dataset.initialized = '1';
+
+    const canvas = root.querySelector<HTMLCanvasElement>('.globe-canvas');
+    const badgeDot = root.querySelector<HTMLElement>('.globe-badge-dot');
+    const badgeName = root.querySelector<HTMLElement>('.globe-badge-name');
+    const badgeType = root.querySelector<HTMLElement>('.globe-badge-type');
+    const chips = root.querySelectorAll<HTMLButtonElement>('[data-globe-chip]');
+    if (!canvas) return;
+
+    const locations: Loc[] = JSON.parse(root.dataset.locations || '[]');
+    const pune = locations[0];
+
+    let globe: ReturnType<typeof createGlobe> | null = null;
+    let rafId: number | null = null;
+    let currentPhi = locationToAngles(pune.lat, pune.lon)[0];
+    let currentTheta = locationToAngles(pune.lat, pune.lon)[1];
+    let focusPhi: number | null = null;
+    let focusTheta: number | null = null;
+    let isDragging = false;
+    let lastX = 0;
+    let autoSpin = !reduced;
+    let activeLoc: Loc = pune;
+
+    const setActiveUI = (loc: Loc) => {
+      activeLoc = loc;
+      if (badgeDot) badgeDot.style.backgroundColor = loc.color;
+      if (badgeName) badgeName.textContent = loc.name;
+      if (badgeType) badgeType.textContent = loc.type;
+      chips.forEach((chip) => {
+        const isActive = chip.dataset.globeChip === loc.id;
+        chip.dataset.active = String(isActive);
+        const dot = chip.querySelector('span');
+        const chipLoc = locations.find((l) => l.id === chip.dataset.globeChip);
+        if (isActive) {
+          chip.classList.remove('bg-surface', 'border-outline-variant', 'text-on-surface');
+          chip.classList.add('bg-accent', 'text-white', 'border-accent', 'shadow-sm');
+          if (dot) dot.style.backgroundColor = '#FFFFFF';
+        } else {
+          chip.classList.remove('bg-accent', 'text-white', 'border-accent', 'shadow-sm');
+          chip.classList.add('bg-surface', 'border-outline-variant', 'text-on-surface');
+          if (dot && chipLoc) dot.style.backgroundColor = chipLoc.color;
+        }
+      });
+    };
+
+    const focusLocation = (loc: Loc) => {
+      setActiveUI(loc);
+      const [phi, theta] = locationToAngles(loc.lat, loc.lon);
+      focusPhi = phi;
+      focusTheta = Math.max(-0.55, Math.min(0.85, theta));
+      autoSpin = false;
+      if (reduced && globe) {
+        currentPhi = focusPhi;
+        currentTheta = focusTheta;
+        globe.update({ phi: currentPhi, theta: currentTheta });
+      }
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const loc = locations.find((l) => l.id === chip.dataset.globeChip);
+        if (loc) focusLocation(loc);
+      });
+    });
+
+    const mountGlobe = () => {
+      if (globe) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const size = Math.max(260, Math.round(canvas.offsetWidth || 360));
+
+      try {
+        globe = createGlobe(canvas, {
+          devicePixelRatio: dpr,
+          width: size * dpr,
+          height: size * dpr,
+          phi: currentPhi,
+          theta: currentTheta,
+          dark: 0,
+          diffuse: 1.08,
+          mapSamples: 14000,
+          mapBrightness: 4.2,
+          mapBaseBrightness: 0.08,
+          baseColor: [0.94, 0.955, 0.985],
+          markerColor: hexToRgb('#B8127A'),
+          glowColor: [0.95, 0.97, 1],
+          opacity: 0.96,
+          markers: locations.map((loc) => ({
+            location: [loc.lat, loc.lon] as [number, number],
+            size: loc.group === 'hub' ? 0.095 : loc.group === 'intl' ? 0.068 : 0.052,
+            color: hexToRgb(loc.color),
+            id: loc.id,
+          })),
+          arcs: locations
+            .filter((loc) => loc.group === 'intl')
+            .map((loc) => ({
+              from: [pune.lat, pune.lon] as [number, number],
+              to: [loc.lat, loc.lon] as [number, number],
+              color: hexToRgb('#1C86C8'),
+              id: `arc-${loc.id}`,
+            })),
+          arcColor: hexToRgb('#1C86C8'),
+          arcWidth: 0.45,
+          arcHeight: 0.24,
+        });
+      } catch {
+        // Gracefully keep static halo fallback if WebGL is unavailable
+        return;
+      }
+
+      // Smooth pointer dragging
+      canvas.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        autoSpin = false;
+        focusPhi = null;
+        focusTheta = null;
+        lastX = e.clientX;
+        canvas.setPointerCapture?.(e.pointerId);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const delta = e.clientX - lastX;
+        lastX = e.clientX;
+        currentPhi += delta * 0.008;
+      });
+
+      const endDrag = () => {
+        isDragging = false;
+      };
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      const handleResize = () => {
+        if (!globe) return;
+        const nextSize = Math.max(260, Math.round(canvas.offsetWidth || 360));
+        globe.update({ width: nextSize * dpr, height: nextSize * dpr });
+      };
+      window.addEventListener('resize', handleResize, { passive: true });
+
+      const tick = () => {
+        if (!globe) return;
+        if (focusPhi !== null && focusTheta !== null) {
+          // Shortest angular delta for smooth rotation
+          let dPhi = focusPhi - currentPhi;
+          while (dPhi > Math.PI) dPhi -= Math.PI * 2;
+          while (dPhi < -Math.PI) dPhi += Math.PI * 2;
+          currentPhi += dPhi * 0.09;
+          currentTheta += (focusTheta - currentTheta) * 0.09;
+          if (Math.abs(dPhi) < 0.002 && Math.abs(focusTheta - currentTheta) < 0.002) {
+            currentPhi = focusPhi;
+            currentTheta = focusTheta;
+            focusPhi = null;
+            focusTheta = null;
+          }
+        } else if (autoSpin && !isDragging) {
+          currentPhi += 0.0032;
+        }
+        globe.update({ phi: currentPhi, theta: currentTheta });
+        if (!reduced) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      if (reduced) {
+        globe.update({ phi: currentPhi, theta: currentTheta });
+      } else {
+        rafId = requestAnimationFrame(tick);
+      }
+
+      const cleanup = () => {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        window.removeEventListener('resize', handleResize);
+        window.removeEventListener('pointerup', endDrag);
+        window.removeEventListener('pointercancel', endDrag);
+        globe?.destroy();
+        globe = null;
+      };
+      window.addEventListener('pagehide', cleanup, { once: true });
+    };
+
+    // Lazy-initialize when approaching viewport for fast initial page load
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              obs.disconnect();
+              mountGlobe();
+            }
+          });
+        },
+        { rootMargin: '180px 0px' }
+      );
+      io.observe(root);
+    } else {
+      mountGlobe();
+    }
+  });
+</script>
+

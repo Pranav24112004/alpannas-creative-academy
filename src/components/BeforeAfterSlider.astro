@@ -1,0 +1,150 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  script?: string;
+  caption?: string;
+  before: string;
+  after: string;
+  width: number;
+  height: number;
+  priority?: boolean;
+}
+
+const { id, title, script, caption, before, after, width, height, priority = false } = Astro.props;
+const ratioStyle = `aspect-ratio: ${width} / ${height};`;
+---
+
+<figure class="ba-slider flex flex-col gap-3">
+  <div
+    class="relative w-full rounded-2xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt select-none"
+    style={ratioStyle}
+  >
+    <img
+      src={after}
+      alt={`After: ${title}`}
+      width={width}
+      height={height}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+      decoding="async"
+      class="absolute inset-0 w-full h-full object-cover"
+    />
+    <img
+      src={before}
+      alt={`Before: ${title}`}
+      width={width}
+      height={height}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      data-before-clip
+      class="absolute inset-0 w-full h-full object-cover"
+      style="clip-path: inset(0 50% 0 0);"
+    />
+    <div
+      data-divider
+      class="absolute inset-y-0 w-0.5 bg-white shadow pointer-events-none"
+      style="left: 50%;"
+    >
+      <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-accent text-on-accent flex items-center justify-center shadow-lg ring-2 ring-white">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">compare_arrows</span>
+      </div>
+    </div>
+    <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-surface/95 text-primary text-xs font-bold shadow-sm pointer-events-none">
+      Before
+    </span>
+    <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-accent text-on-accent text-xs font-bold shadow-sm pointer-events-none">
+      After
+    </span>
+    <input
+      id={`range-${id}`}
+      type="range"
+      min="5"
+      max="95"
+      value="50"
+      aria-label={`Drag to compare before and after for ${title}`}
+      class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0"
+      data-slider-input
+    />
+  </div>
+  <figcaption class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 px-1">
+    <div>
+      {script && <span class="inline-block text-xs font-bold uppercase tracking-wider text-accent mr-2">{script}</span>}
+      <span class="font-display text-base font-bold text-primary">{title}</span>
+      {caption && <p class="text-sm text-on-surface-variant mt-0.5">{caption}</p>}
+    </div>
+    <span class="font-script-accent text-xs text-accent shrink-0">Drag handle to compare</span>
+  </figcaption>
+</figure>
+
+<script is:inline>
+  (function () {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.ba-slider').forEach((root) => {
+      if (root.dataset.bound === '1') return;
+      root.dataset.bound = '1';
+      const input = root.querySelector('[data-slider-input]');
+      const beforeImg = root.querySelector('[data-before-clip]');
+      const divider = root.querySelector('[data-divider]');
+      if (!input || !beforeImg || !divider) return;
+
+      let nudgeRaf = null;
+      let userInteracted = false;
+
+      const setPos = (val) => {
+        beforeImg.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+        divider.style.left = `${val}%`;
+      };
+
+      const cancelNudge = () => {
+        userInteracted = true;
+        if (nudgeRaf !== null) {
+          cancelAnimationFrame(nudgeRaf);
+          nudgeRaf = null;
+        }
+      };
+
+      input.addEventListener('pointerdown', cancelNudge, { passive: true });
+      input.addEventListener('input', () => {
+        cancelNudge();
+        setPos(Number(input.value));
+      });
+
+      // One-time gentle handle nudge when slider enters viewport (~650ms)
+      if (!reduced && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting || userInteracted) return;
+              obs.disconnect();
+              const duration = 680;
+              const start = performance.now();
+              const nudge = (now) => {
+                if (userInteracted) return;
+                const t = Math.min((now - start) / duration, 1);
+                // Smooth sine wave: 50 -> 36 -> 64 -> 50
+                const offset = Math.sin(t * Math.PI * 2) * 14 * (1 - t * 0.15);
+                const val = 50 - offset;
+                input.value = String(val.toFixed(1));
+                setPos(val);
+                if (t < 1) {
+                  nudgeRaf = requestAnimationFrame(nudge);
+                } else {
+                  input.value = '50';
+                  setPos(50);
+                  nudgeRaf = null;
+                }
+              };
+              setTimeout(() => {
+                if (!userInteracted) nudgeRaf = requestAnimationFrame(nudge);
+              }, 220);
+            });
+          },
+          { threshold: 0.45 }
+        );
+        io.observe(root);
+      }
+    });
+  })();
+</script>
+

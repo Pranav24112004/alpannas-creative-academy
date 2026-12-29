@@ -1,0 +1,576 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BeforeAfterSlider from '../components/BeforeAfterSlider.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import ContactSection from '../components/ContactSection.astro';
+import VideoCard from '../components/VideoCard.astro';
+import InkPhrase from '../components/InkPhrase.astro';
+import GlobalGlobe from '../components/GlobalGlobe.astro';
+import { SITE, STATS, BEFORE_AFTER_PAIRS, FEATURED_REVIEWS, VIDEOS, waLink } from '../data/site.js';
+
+const leadPair = BEFORE_AFTER_PAIRS[0];
+const homeVideos = [
+  VIDEOS.handwriting[0],
+  VIDEOS.vedicMaths[0],
+  VIDEOS.brainywood[0],
+];
+const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE (Dubai)', 'USA'];
+---
+
+<Layout
+  title="Alpannas Creative Academy — Handwriting, Memory, Vedic Maths & Teacher Training in Pune"
+  description="ISO 9001:2015 Certified academy in Pune offering Handwriting Improvement (6 scripts), Govt. Certified Teacher Training, BrainyWood Memory Techniques, Vedic Maths & Table Tricks. Live Online Classes worldwide and Offline Classes in Pune."
+  ogImage={SITE.founder.image.src}
+  preloadImage={SITE.founder.image.src}
+>
+  <!-- 1. Layered Editorial Hero -->
+  <section class="relative overflow-hidden bg-surface pt-10 pb-16 lg:pt-14 lg:pb-20">
+    <!-- Ambient Drifting Ink Dots -->
+    <span class="ink-dot-a hidden sm:block absolute top-12 left-[6%] w-3 h-3 rounded-full bg-accent/20 pointer-events-none" aria-hidden="true"></span>
+    <span class="ink-dot-b hidden sm:block absolute bottom-16 left-[42%] w-2.5 h-2.5 rounded-full bg-secondary/25 pointer-events-none" aria-hidden="true"></span>
+    <span class="ink-dot-a hidden lg:block absolute top-20 right-[4%] w-4 h-4 rounded-full bg-gold/20 pointer-events-none" aria-hidden="true"></span>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left (6 cols) -->
+      <div class="lg:col-span-6 flex flex-col gap-5 sm:gap-6">
+        <div class="hero-enter flex flex-col sm:flex-row sm:items-center gap-4" style="--hero-delay: 40ms;">
+          <img
+            src={SITE.brand.logo.src}
+            alt={SITE.brand.logo.alt}
+            width={SITE.brand.logo.width}
+            height={SITE.brand.logo.height}
+            fetchpriority="high"
+            class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl object-contain bg-surface p-1.5 border border-outline-variant shadow-card shrink-0"
+          />
+          <div class="notebook-rule py-1 flex-1">
+            <p class="font-script-accent text-base sm:text-lg text-accent leading-relaxed">
+              {SITE.subtitle}
+            </p>
+          </div>
+        </div>
+
+        <h1 class="hero-enter font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-primary leading-[1.08] text-balance" style="--hero-delay: 120ms;">
+          Where <InkPhrase variant="sweep" delay={460}>Neat Handwriting</InkPhrase> Meets Sharp Minds
+        </h1>
+
+        <p class="hero-enter text-base sm:text-lg text-on-surface-variant max-w-xl leading-relaxed" style="--hero-delay: 220ms;">
+          Handwriting Improvement (6 scripts), BrainyWood Memory Techniques, Vedic Maths, Table Tricks &amp; Govt. Certified Teacher Training — live in Online Classes worldwide and Offline Classes in {SITE.address}.
+        </p>
+
+        <div class="hero-enter flex flex-wrap items-center gap-4 pt-1" style="--hero-delay: 300ms;">
+          <a
+            href={waLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="wa-pulse inline-flex items-center justify-center gap-2 bg-accent text-on-accent text-sm sm:text-base font-semibold px-7 py-3.5 rounded-full shadow-editorial hover:opacity-95 transition-opacity"
+          >
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">chat</span>
+            <span>Enquire on WhatsApp</span>
+          </a>
+          <a
+            href="#programs"
+            class="inline-flex items-center gap-1 text-sm sm:text-base font-bold text-primary border-b-2 border-primary pb-0.5 hover:text-accent hover:border-accent transition-colors"
+          >
+            <span>Explore Programs →</span>
+          </a>
+        </div>
+
+        <p class="text-sm font-medium text-on-surface-variant pt-1">
+          {SITE.certification} · Live Online &amp; Offline Batches in {SITE.address} · Flexible Timings
+        </p>
+      </div>
+
+      <!-- Right (6 cols): Layered Visual Composition with ISO, Govt., & 20+ Yrs Seals -->
+      <div class="lg:col-span-6 relative flex justify-center py-4 px-4 sm:px-6">
+        <div class="relative w-full max-w-[260px] sm:max-w-[310px]" data-parallax="0.06">
+          <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl bg-primary-container" data-parallax="0.1" aria-hidden="true"></div>
+
+          <div class="hero-settle relative rounded-3xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
+            <img
+              src={SITE.founder.image.src}
+              alt={SITE.founder.image.alt}
+              width={SITE.founder.image.width}
+              height={SITE.founder.image.height}
+              fetchpriority="high"
+              class="w-full h-auto aspect-[4/5] object-cover object-top"
+            />
+          </div>
+
+          <!-- Top-Right: ISO 9001:2015 Badge -->
+          <div class="absolute -top-4 -right-3 sm:-top-5 sm:-right-4 w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full bg-surface p-1 shadow-editorial ring-2 ring-primary/15">
+            <img
+              src={SITE.brand.iso.src}
+              alt={SITE.brand.iso.alt}
+              width={SITE.brand.iso.width}
+              height={SITE.brand.iso.height}
+              class="w-full h-full object-contain rounded-full"
+            />
+          </div>
+
+          <!-- Bottom-Left: Govt. Certified Seal -->
+          <div class="absolute -bottom-4 -left-3 sm:-bottom-5 sm:-left-4 w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full ring-2 ring-white shadow-editorial">
+            <svg viewBox="0 0 88 88" class="w-full h-full block" role="img" aria-label="Govt. Certified Trainer">
+              <circle cx="44" cy="44" r="44" fill="#FEF3C7" />
+              <circle cx="44" cy="44" r="40.5" fill="none" stroke="#D97706" stroke-width="2" />
+              <circle cx="44" cy="44" r="35.5" fill="none" stroke="#D97706" stroke-width="1.5" stroke-dasharray="3.2 2.4" />
+              <path d="M44 13 L51 16 V22 C51 26.2 47.9 29.6 44 31 C40.1 29.6 37 26.2 37 22 V16 L44 13 Z" fill="#D97706" />
+              <polygon points="44,17 45.4,20 48.6,20.4 46.2,22.5 46.9,25.6 44,24 41.1,25.6 41.8,22.5 39.4,20.4 42.6,20" fill="#FEF3C7" />
+              <text x="44" y="48" text-anchor="middle" fill="#0B3D91" font-family="Fraunces, Georgia, serif" font-size="12.5" font-weight="700">GOVT.</text>
+              <text x="44" y="61" text-anchor="middle" fill="#0B3D91" font-family="Mukta, sans-serif" font-size="9.5" font-weight="700">CERTIFIED</text>
+            </svg>
+          </div>
+
+          <!-- Bottom-Right: 20+ Years Seal -->
+          <div class="absolute -bottom-4 -right-3 sm:-bottom-5 sm:-right-4 w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full ring-2 ring-white shadow-editorial">
+            <svg viewBox="0 0 88 88" class="w-full h-full block" role="img" aria-label="20+ Years Experience">
+              <circle cx="44" cy="44" r="44" fill="#B8127A" />
+              <circle cx="44" cy="44" r="38" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="4 2.5" opacity="0.9" />
+              <text x="44" y="48" text-anchor="middle" fill="#FFFFFF" font-family="Fraunces, Georgia, serif" font-size="25" font-weight="700">20+</text>
+              <text x="44" y="63" text-anchor="middle" fill="#FCE7F3" font-family="Mukta, sans-serif" font-size="8" font-weight="700" letter-spacing="0.9">YEARS EXP.</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Curved Wave Divider + Bold Ink Navy Stats Band -->
+  <div class="bg-surface leading-none overflow-hidden">
+    <svg viewBox="0 0 1440 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 lg:h-14 block" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 56V24C360 -8 1080 -8 1440 24V56H0Z" fill="#0B3D91" />
+    </svg>
+  </div>
+  <section id="stats-strip" aria-label="Academy milestones" class="bg-primary text-on-primary pt-6 pb-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center lg:text-left">
+      {STATS.map((stat, idx) => {
+        const match = /^([\d,]+)(.*)$/.exec(stat.value);
+        const countNum = match ? Number(match[1].replace(/,/g, '')) : null;
+        const suffix = match ? match[2] : '';
+        return (
+          <div class="reveal flex flex-col gap-1" style={`--reveal-delay: ${idx * 80}ms;`}>
+            <span
+              class={`font-display text-3xl sm:text-4xl font-bold tabular-nums ${stat.accent === 'gold' ? 'text-gold-bright' : 'text-white'}`}
+              data-count-target={countNum ?? undefined}
+              data-count-suffix={countNum !== null ? suffix : undefined}
+            >
+              {stat.value}
+            </span>
+            <span class="text-sm sm:text-base font-medium text-primary-container">{stat.label}</span>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- 3. Interactive Programs Showcase (Warm Cream #FBF8F3) -->
+  <section id="programs" class="bg-surface-alt py-16 lg:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+      <div class="max-w-2xl">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-accent mb-1.5">Our Programs</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary">Programs Built for Lasting Confidence</h2>
+        <p class="text-base text-on-surface-variant mt-2">
+          Choose the right program for students or aspiring teachers — taught live in Online Classes worldwide and Offline Classes in {SITE.address}.
+        </p>
+      </div>
+
+      <!-- Horizontal Pill Tab Bar -->
+      <div role="tablist" aria-label="Academy programs" class="inline-flex flex-wrap p-1.5 bg-surface rounded-2xl sm:rounded-full border border-outline-variant gap-1.5 self-start shadow-sm">
+        <button role="tab" id="tab-hw" aria-selected="true" aria-controls="panel-hw" tabindex="0" class="prog-tab px-4 sm:px-5 py-2.5 rounded-full bg-accent text-on-accent text-sm font-semibold transition-colors cursor-pointer">
+          Handwriting · 6 Scripts
+        </button>
+        <button role="tab" id="tab-bw" aria-selected="false" aria-controls="panel-bw" tabindex="-1" class="prog-tab px-4 sm:px-5 py-2.5 rounded-full bg-transparent text-primary text-sm font-semibold hover:bg-surface-alt hover:text-primary transition-colors cursor-pointer">
+          BrainyWood Memory
+        </button>
+        <button role="tab" id="tab-vm" aria-selected="false" aria-controls="panel-vm" tabindex="-1" class="prog-tab px-4 sm:px-5 py-2.5 rounded-full bg-transparent text-primary text-sm font-semibold hover:bg-surface-alt hover:text-primary transition-colors cursor-pointer">
+          Vedic Maths
+        </button>
+        <button role="tab" id="tab-tt" aria-selected="false" aria-controls="panel-tt" tabindex="-1" class="prog-tab px-4 sm:px-5 py-2.5 rounded-full bg-transparent text-primary text-sm font-semibold hover:bg-surface-alt hover:text-primary transition-colors cursor-pointer">
+          Table Tricks
+        </button>
+        <button role="tab" id="tab-teacher" aria-selected="false" aria-controls="panel-teacher" tabindex="-1" class="prog-tab px-4 sm:px-5 py-2.5 rounded-full bg-transparent text-primary text-sm font-semibold hover:bg-surface-alt hover:text-primary transition-colors cursor-pointer">
+          Teacher Training
+        </button>
+      </div>
+
+      <!-- Panel 1: Handwriting -->
+      <div role="tabpanel" id="panel-hw" aria-labelledby="tab-hw" class="prog-panel bg-surface rounded-3xl p-6 sm:p-8 lg:p-10 shadow-editorial border border-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <span class="font-display text-5xl font-bold text-outline-variant select-none leading-none" aria-hidden="true">01</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-primary">Handwriting Improvement Classes</h3>
+          <p class="text-base text-on-surface-variant leading-relaxed">
+            Comprehensive training in English Cursive, Print, MR Script, Lucid, Hindi &amp; Marathi — helping children write neatly at exam speed.
+          </p>
+          <ul class="flex flex-col gap-2.5 text-sm sm:text-base text-primary">
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              <span>Proper pencil grip, sitting posture &amp; letter spacing</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              <span>Higher writing speed without losing neatness</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              <span>Better focus, confidence &amp; exam presentation</span>
+            </li>
+          </ul>
+          <div class="pt-2">
+            <a href="/handwriting-classes" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-card hover:opacity-95 transition-opacity">
+              <span>Explore Handwriting Classes →</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <BeforeAfterSlider {...leadPair} priority={false} />
+        </div>
+      </div>
+
+      <!-- Panel 2: BrainyWood -->
+      <div role="tabpanel" id="panel-bw" aria-labelledby="tab-bw" hidden class="prog-panel bg-surface rounded-3xl p-6 sm:p-8 lg:p-10 shadow-editorial border border-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <span class="font-display text-5xl font-bold text-outline-variant select-none leading-none" aria-hidden="true">02</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-primary">BrainyWood Memory Techniques</h3>
+          <p class="text-base text-on-surface-variant leading-relaxed">
+            India's leading brain science approach teaching students how to remember answers, dates, and concepts through visual memory.
+          </p>
+          <ul class="flex flex-col gap-2.5 text-sm sm:text-base text-primary">
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              <span>Visual recall techniques for answers, dates &amp; concepts</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              <span>Stronger concentration &amp; creative study habits</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              <span>Reduced exam stress with faster revision</span>
+            </li>
+          </ul>
+          <div class="pt-2">
+            <a href="/memory-techniques-brainywood" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-card hover:opacity-95 transition-opacity">
+              <span>Explore BrainyWood →</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl overflow-hidden border border-outline-variant shadow-card bg-surface-alt">
+            <img
+              src="/images/classes/brainywood/brainywood-1.webp"
+              alt="BrainyWood Memory Techniques workshop session"
+              width="1600"
+              height="728"
+              loading="lazy"
+              class="w-full h-auto aspect-[4/3] object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Vedic Maths -->
+      <div role="tabpanel" id="panel-vm" aria-labelledby="tab-vm" hidden class="prog-panel bg-surface rounded-3xl p-6 sm:p-8 lg:p-10 shadow-editorial border border-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <span class="font-display text-5xl font-bold text-outline-variant select-none leading-none" aria-hidden="true">03</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-primary">Vedic Maths Classes</h3>
+          <p class="text-base text-on-surface-variant leading-relaxed">
+            Step-by-step mental calculation sutras that build speed, accuracy, and genuine confidence in school and competitive exams.
+          </p>
+          <ul class="flex flex-col gap-2.5 text-sm sm:text-base text-primary">
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              <span>Step-by-step mental calculation sutras for speed</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              <span>Higher accuracy without finger-counting or rough work</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              <span>Confidence in school &amp; olympiad math exams</span>
+            </li>
+          </ul>
+          <div class="pt-2">
+            <a href="/vedic-maths" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-card hover:opacity-95 transition-opacity">
+              <span>Explore Vedic Maths →</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl overflow-hidden border border-outline-variant shadow-card bg-surface-alt">
+            <img
+              src={SITE.heroes.vedicMaths.src}
+              alt={SITE.heroes.vedicMaths.alt}
+              width={SITE.heroes.vedicMaths.width}
+              height={SITE.heroes.vedicMaths.height}
+              loading="lazy"
+              class="w-full h-auto aspect-[4/3] object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: Table Tricks -->
+      <div role="tabpanel" id="panel-tt" aria-labelledby="tab-tt" hidden class="prog-panel bg-surface rounded-3xl p-6 sm:p-8 lg:p-10 shadow-editorial border border-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <span class="font-display text-5xl font-bold text-outline-variant select-none leading-none" aria-hidden="true">04</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-primary">Table Tricks Classes</h3>
+          <p class="text-base text-on-surface-variant leading-relaxed">
+            Pattern-driven multiplication tricks that help children master tables 1 to 99 effortlessly and build joyful daily math habits.
+          </p>
+          <ul class="flex flex-col gap-2.5 text-sm sm:text-base text-primary">
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              <span>Pattern-driven multiplication tricks beyond rote learning</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              <span>Long-term number retention &amp; mental agility</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              <span>Joyful daily math habits for young learners</span>
+            </li>
+          </ul>
+          <div class="pt-2">
+            <a href="/table-tricks" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-card hover:opacity-95 transition-opacity">
+              <span>Explore Table Tricks →</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl overflow-hidden border border-outline-variant shadow-card bg-surface-alt">
+            <img
+              src={SITE.heroes.tableTricks.src}
+              alt={SITE.heroes.tableTricks.alt}
+              width={SITE.heroes.tableTricks.width}
+              height={SITE.heroes.tableTricks.height}
+              loading="lazy"
+              class="w-full h-auto aspect-[4/3] object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 5: Teacher Training -->
+      <div role="tabpanel" id="panel-teacher" aria-labelledby="tab-teacher" hidden class="prog-panel bg-surface rounded-3xl p-6 sm:p-8 lg:p-10 shadow-editorial border border-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <div class="flex items-center gap-4">
+            <span class="font-display text-5xl font-bold text-outline-variant select-none leading-none" aria-hidden="true">05</span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gold-container text-on-gold-container text-xs font-bold">
+              <span class="material-symbols-outlined text-sm text-gold" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">workspace_premium</span>
+              Govt. Certified
+            </span>
+          </div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-primary">Handwriting Teacher Training Course</h3>
+          <p class="text-base text-on-surface-variant leading-relaxed">
+            Built for adults, homemakers, and educators ready to launch their own certified classes. Join 50+ Teachers Trained across India and abroad.
+          </p>
+          <ul class="flex flex-col gap-2.5 text-sm sm:text-base text-primary">
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              <span>Govt. Certified trainer guidance &amp; structured curriculum</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              <span>Direct mentoring &amp; practice evaluation from Alpana Daga</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-lg text-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+              <span>Available in flexible Online &amp; Offline Batches</span>
+            </li>
+          </ul>
+          <div class="pt-2">
+            <a href="/handwriting-teacher-training" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-card hover:opacity-95 transition-opacity">
+              <span>View Course Details →</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl overflow-hidden border border-outline-variant shadow-card bg-surface-alt">
+            <img
+              src={SITE.heroes.teacherTraining.src}
+              alt={SITE.heroes.teacherTraining.alt}
+              width={SITE.heroes.teacherTraining.width}
+              height={SITE.heroes.teacherTraining.height}
+              loading="lazy"
+              class="w-full h-auto aspect-[16/9] object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Students Learning Worldwide (World Map + Online / Offline Toggle) -->
+  <section id="worldwide" class="bg-surface py-16 lg:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 flex flex-col gap-5">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-secondary-text mb-1">Global Reach</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary">Students Learning Worldwide</h2>
+          <p class="text-base text-on-surface-variant mt-1.5">Spin the globe or tap any city below to explore our Pune hub, Indian cities, and global Online Classes.</p>
+        </div>
+
+        <GlobalGlobe />
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <div class="inline-flex p-1 bg-surface-alt rounded-full border border-outline-variant self-start" role="tablist" aria-label="Class mode">
+          <button role="tab" id="tab-online" aria-selected="true" aria-controls="panel-online" tabindex="0" class="mode-tab px-4 py-2 rounded-full bg-accent text-on-accent text-sm font-semibold cursor-pointer">
+            Online Classes
+          </button>
+          <button role="tab" id="tab-offline" aria-selected="false" aria-controls="panel-offline" tabindex="-1" class="mode-tab px-4 py-2 rounded-full bg-transparent text-primary text-sm font-semibold cursor-pointer">
+            Offline Classes in {SITE.address}
+          </button>
+        </div>
+
+        <div role="tabpanel" id="panel-online" aria-labelledby="tab-online" class="mode-panel flex flex-col gap-4">
+          <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+            Live interactive Online Classes with real-time observation of pencil grip, sitting posture, and notebook alignment — flexible across Indian and international time zones.
+          </p>
+          <div class="rounded-2xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
+            <img
+              src="/images/classes/handwriting-online/india/himachal/online-himachal-sonal.webp"
+              alt="Student participating in live Online Classes showing neat handwriting"
+              width="1076"
+              height="651"
+              loading="lazy"
+              class="w-full h-auto aspect-[16/10] object-cover"
+            />
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-offline" aria-labelledby="tab-offline" hidden class="mode-panel flex flex-col gap-4">
+          <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+            Warm, guided in-person classroom sessions in our Offline Classes in {SITE.address} with flexible weekday and weekend batches.
+          </p>
+          <div class="rounded-2xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
+            <img
+              src="/images/classes/handwriting-offline/offline-pune-2.webp"
+              alt="Alpana Daga guiding students in Offline Classes in Pune"
+              width="2688"
+              height="1512"
+              loading="lazy"
+              class="w-full h-auto aspect-[16/10] object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Video Stories (Soft Blush #FDF2F8 Band) -->
+  <section class="bg-surface-blush py-16 lg:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-accent mb-1">Watch &amp; Hear</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary">Student &amp; Trainer Video Stories</h2>
+        </div>
+        <a href="/results" class="text-sm sm:text-base font-bold text-accent hover:underline">View All Results →</a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {homeVideos.map((vid, idx) => (
+          <div class="reveal card-lift rounded-2xl" style={`--reveal-delay: ${idx * 90}ms;`}>
+            <VideoCard {...vid} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Founder's Note -->
+  <section id="founder-note" class="bg-surface py-16 lg:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal bg-surface-alt rounded-3xl p-6 sm:p-10 shadow-editorial border border-outline-variant border-t-4 border-t-accent grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-4 flex flex-col items-center text-center gap-3">
+          <div class="p-1.5 bg-surface rounded-2xl border border-outline-variant shadow-sm w-44 sm:w-52">
+            <img
+              src={SITE.founder.image.src}
+              alt={SITE.founder.image.alt}
+              width={SITE.founder.image.width}
+              height={SITE.founder.image.height}
+              loading="lazy"
+              class="w-full aspect-[4/5] object-cover object-top rounded-xl"
+            />
+          </div>
+          <div>
+            <p class="font-script-accent text-lg text-primary">{SITE.founder.name}</p>
+            <p class="text-xs font-semibold text-on-surface-variant mt-0.5">{SITE.founder.role}</p>
+          </div>
+        </div>
+
+        <div class="md:col-span-8 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-accent">Founder's Note</span>
+            <span class="font-display text-4xl text-outline-variant leading-none select-none" aria-hidden="true">“</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-primary leading-snug">
+            Every child writes better when someone watches with patience.
+          </h2>
+          <p class="text-sm sm:text-base text-on-surface-variant leading-[32px] letter-rule">
+            In over twenty years of teaching, I have seen that every learner blossoms with calm, individual observation. Whether in our Online Classes worldwide or Offline Classes in {SITE.address}, I watch each student's pencil grip, sitting posture, and writing rhythm — guiding precision, speed, and confidence with flexible batch timings.
+          </p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+            <span class="font-script-accent text-sm text-accent">Warmly, {SITE.founder.name}</span>
+            <span class="text-xs font-semibold text-on-surface-variant">{SITE.tagline}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Real Parent WhatsApp Reviews Trio -->
+  <section id="reviews" class="bg-surface-alt py-16 lg:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-whatsapp mb-1">Verified Parent Messages</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary">Trusted by Parents on WhatsApp</h2>
+        </div>
+        <a href="/results#reviews" class="text-sm sm:text-base font-bold text-accent hover:underline">Read All Reviews →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        {FEATURED_REVIEWS.map((review, idx) => (
+          <div class="reveal h-full" style={`--reveal-delay: ${idx * 90}ms;`}>
+            <ReviewCard {...review} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Contact Section -->
+  <ContactSection />
+
+  <script is:inline>
+    (function () {
+      const bindTabs = (tabSel, panelSel) => {
+        const tabs = document.querySelectorAll(tabSel);
+        const panels = document.querySelectorAll(panelSel);
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            tabs.forEach((t) => {
+              t.setAttribute('aria-selected', 'false');
+              t.setAttribute('tabindex', '-1');
+              t.classList.remove('bg-accent', 'text-on-accent', 'hover:opacity-95');
+              t.classList.add('bg-transparent', 'text-primary', 'hover:bg-surface-alt');
+            });
+            panels.forEach((p) => (p.hidden = true));
+            tab.setAttribute('aria-selected', 'true');
+            tab.setAttribute('tabindex', '0');
+            tab.classList.remove('bg-transparent', 'text-primary', 'hover:bg-surface-alt');
+            tab.classList.add('bg-accent', 'text-on-accent', 'hover:opacity-95');
+            const target = document.getElementById(tab.getAttribute('aria-controls'));
+            if (target) target.hidden = false;
+          });
+        });
+      };
+      bindTabs('.prog-tab', '.prog-panel');
+      bindTabs('.mode-tab', '.mode-panel');
+    })();
+  </script>
+</Layout>
+
