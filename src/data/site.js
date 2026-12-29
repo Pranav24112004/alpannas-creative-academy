@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Alpannas Creative Academy',
   tagline: 'Spark Your Creativity',
   subtitle: 'Write Beautifully. Express Confidently. Succeed Gracefully.',
-  url: 'https://alpannascreativeacademy.com',
+  url: 'https://pranav24112004.github.io/alpannas-creative-academy',
   address: 'Pune',
   certification: 'ISO 9001:2015 Certified',
   brainywoodOfficialUrl: 'https://brainywoodindia.com',

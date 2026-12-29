@@ -4,6 +4,7 @@ import FaqAccordion from '../components/FaqAccordion.astro';
 import ContactSection from '../components/ContactSection.astro';
 import InkPhrase from '../components/InkPhrase.astro';
 import { SITE, GALLERIES, FAQS, faqJsonLd, waLink } from '../data/site.js';
+import { withBase } from '../utils/url.ts';
 
 const audience = [
   { title: 'Aspiring Educators & Homemakers', desc: 'Start flexible handwriting batches from home or online.', icon: 'home_work' },
@@ -64,7 +65,7 @@ const pillars = [
       <div class="lg:col-span-6" data-parallax="0.06">
         <div class="hero-settle rounded-3xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
           <img
-            src={SITE.heroes.teacherTraining.src}
+            src={withBase(SITE.heroes.teacherTraining.src)}
             alt={SITE.heroes.teacherTraining.alt}
             width={SITE.heroes.teacherTraining.width}
             height={SITE.heroes.teacherTraining.height}
@@ -136,7 +137,7 @@ const pillars = [
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {GALLERIES.teacherTraining.map((img, idx) => (
           <figure class="reveal card-lift rounded-2xl overflow-hidden shadow-card border border-outline-variant bg-surface" style={`--reveal-delay: ${(idx % 3) * 70}ms;`}>
-            <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-auto aspect-[16/10] object-cover" />
+            <img src={withBase(img.src)} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-auto aspect-[16/10] object-cover" />
           </figure>
         ))}
       </div>

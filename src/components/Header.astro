@@ -1,20 +1,21 @@
 ---
 import { SITE, NAV_LINKS, waLink } from '../data/site.js';
+import { withBase } from '../utils/url.ts';
 
-const pathname = Astro.url.pathname;
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => {
-  if (href === '/') return pathname === '/';
   if (href.startsWith('/#')) return false;
-  return pathname === href || pathname === `${href}/`;
+  const resolved = withBase(href).replace(/\/$/, '') || '/';
+  return pathname === resolved;
 };
 ---
 
 <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-md border-b border-outline-variant">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
     <!-- Brand -->
-    <a href="/" class="flex items-center gap-3 min-w-0 shrink-0 group">
+    <a href={withBase('/')} class="flex items-center gap-3 min-w-0 shrink-0 group">
       <img
-        src={SITE.brand.logo.src}
+        src={withBase(SITE.brand.logo.src)}
         alt={SITE.brand.logo.alt}
         width="44"
         height="44"
@@ -36,7 +37,7 @@ const isActive = (href: string) => {
         link.children ? (
           <div class="relative group">
             <a
-              href={link.href}
+              href={withBase(link.href)}
               class="inline-flex items-center gap-1 py-2 text-sm font-semibold text-on-surface hover:text-accent transition-colors"
             >
               <span>{link.label}</span>
@@ -46,7 +47,7 @@ const isActive = (href: string) => {
               <div class="bg-surface rounded-2xl border border-outline-variant shadow-editorial p-2 flex flex-col gap-0.5">
                 {link.children.map((child) => (
                   <a
-                    href={child.href}
+                    href={withBase(child.href)}
                     class={`px-3.5 py-2.5 rounded-xl transition-colors ${
                       isActive(child.href) ? 'bg-surface-blush text-accent' : 'hover:bg-surface-alt text-on-surface'
                     }`}
@@ -60,7 +61,7 @@ const isActive = (href: string) => {
           </div>
         ) : (
           <a
-            href={link.href}
+            href={withBase(link.href)}
             class={`text-sm font-semibold transition-colors ${
               isActive(link.href) ? 'text-accent' : 'text-on-surface hover:text-accent'
             }`}
@@ -101,13 +102,13 @@ const isActive = (href: string) => {
     hidden
     class="lg:hidden border-t border-outline-variant bg-surface px-4 sm:px-6 py-4 flex flex-col gap-1 shadow-editorial"
   >
-    <a href="/" class={`py-2.5 px-3 rounded-xl font-semibold text-sm ${isActive('/') ? 'bg-surface-blush text-accent' : 'text-on-surface'}`}>Home</a>
+    <a href={withBase('/')} class={`py-2.5 px-3 rounded-xl font-semibold text-sm ${isActive('/') ? 'bg-surface-blush text-accent' : 'text-on-surface'}`}>Home</a>
     <div class="pt-1 pb-1 px-3">
       <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1">Programs</p>
       <div class="flex flex-col gap-0.5 pl-2 border-l-2 border-outline-variant">
         {NAV_LINKS[1].children?.map((child) => (
           <a
-            href={child.href}
+            href={withBase(child.href)}
             class={`py-2 px-3 rounded-lg text-sm font-medium ${isActive(child.href) ? 'text-accent bg-surface-blush' : 'text-on-surface hover:bg-surface-alt'}`}
           >
             {child.label}
@@ -115,8 +116,8 @@ const isActive = (href: string) => {
         ))}
       </div>
     </div>
-    <a href="/results" class={`py-2.5 px-3 rounded-xl font-semibold text-sm ${isActive('/results') ? 'bg-surface-blush text-accent' : 'text-on-surface'}`}>Results &amp; Reviews</a>
-    <a href="/#contact" class="py-2.5 px-3 rounded-xl font-semibold text-sm text-on-surface">Contact</a>
+    <a href={withBase('/results')} class={`py-2.5 px-3 rounded-xl font-semibold text-sm ${isActive('/results') ? 'bg-surface-blush text-accent' : 'text-on-surface'}`}>Results &amp; Reviews</a>
+    <a href={withBase('/#contact')} class="py-2.5 px-3 rounded-xl font-semibold text-sm text-on-surface">Contact</a>
     <a
       href={waLink()}
       target="_blank"

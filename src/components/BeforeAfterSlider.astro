@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../utils/url.ts';
+
 interface Props {
   id: string;
   title: string;
@@ -12,6 +14,8 @@ interface Props {
 }
 
 const { id, title, script, caption, before, after, width, height, priority = false } = Astro.props;
+const beforeSrc = withBase(before);
+const afterSrc = withBase(after);
 const ratioStyle = `aspect-ratio: ${width} / ${height};`;
 ---
 
@@ -21,7 +25,7 @@ const ratioStyle = `aspect-ratio: ${width} / ${height};`;
     style={ratioStyle}
   >
     <img
-      src={after}
+      src={afterSrc}
       alt={`After: ${title}`}
       width={width}
       height={height}
@@ -31,7 +35,7 @@ const ratioStyle = `aspect-ratio: ${width} / ${height};`;
       class="absolute inset-0 w-full h-full object-cover"
     />
     <img
-      src={before}
+      src={beforeSrc}
       alt={`Before: ${title}`}
       width={width}
       height={height}

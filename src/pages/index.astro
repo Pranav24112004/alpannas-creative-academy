@@ -7,6 +7,7 @@ import VideoCard from '../components/VideoCard.astro';
 import InkPhrase from '../components/InkPhrase.astro';
 import GlobalGlobe from '../components/GlobalGlobe.astro';
 import { SITE, STATS, BEFORE_AFTER_PAIRS, FEATURED_REVIEWS, VIDEOS, waLink } from '../data/site.js';
+import { withBase } from '../utils/url.ts';
 
 const leadPair = BEFORE_AFTER_PAIRS[0];
 const homeVideos = [
@@ -35,7 +36,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
       <div class="lg:col-span-6 flex flex-col gap-5 sm:gap-6">
         <div class="hero-enter flex flex-col sm:flex-row sm:items-center gap-4" style="--hero-delay: 40ms;">
           <img
-            src={SITE.brand.logo.src}
+            src={withBase(SITE.brand.logo.src)}
             alt={SITE.brand.logo.alt}
             width={SITE.brand.logo.width}
             height={SITE.brand.logo.height}
@@ -87,7 +88,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
 
           <div class="hero-settle relative rounded-3xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
             <img
-              src={SITE.founder.image.src}
+              src={withBase(SITE.founder.image.src)}
               alt={SITE.founder.image.alt}
               width={SITE.founder.image.width}
               height={SITE.founder.image.height}
@@ -99,7 +100,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
           <!-- Top-Right: ISO 9001:2015 Badge -->
           <div class="absolute -top-4 -right-3 sm:-top-5 sm:-right-4 w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full bg-surface p-1 shadow-editorial ring-2 ring-primary/15">
             <img
-              src={SITE.brand.iso.src}
+              src={withBase(SITE.brand.iso.src)}
               alt={SITE.brand.iso.alt}
               width={SITE.brand.iso.width}
               height={SITE.brand.iso.height}
@@ -215,7 +216,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
             </li>
           </ul>
           <div class="pt-2">
-            <a href="/handwriting-classes" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-card hover:opacity-95 transition-opacity">
+            <a href={withBase('/handwriting-classes')} class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-card hover:opacity-95 transition-opacity">
               <span>Explore Handwriting Classes →</span>
             </a>
           </div>
@@ -248,7 +249,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
             </li>
           </ul>
           <div class="pt-2">
-            <a href="/memory-techniques-brainywood" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-card hover:opacity-95 transition-opacity">
+            <a href={withBase('/memory-techniques-brainywood')} class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-card hover:opacity-95 transition-opacity">
               <span>Explore BrainyWood →</span>
             </a>
           </div>
@@ -256,7 +257,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
         <div class="lg:col-span-6">
           <div class="rounded-2xl overflow-hidden border border-outline-variant shadow-card bg-surface-alt">
             <img
-              src="/images/classes/brainywood/brainywood-1.webp"
+              src={withBase('/images/classes/brainywood/brainywood-1.webp')}
               alt="BrainyWood Memory Techniques workshop session"
               width="1600"
               height="728"
@@ -290,7 +291,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
             </li>
           </ul>
           <div class="pt-2">
-            <a href="/vedic-maths" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-card hover:opacity-95 transition-opacity">
+            <a href={withBase('/vedic-maths')} class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-card hover:opacity-95 transition-opacity">
               <span>Explore Vedic Maths →</span>
             </a>
           </div>
@@ -298,7 +299,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
         <div class="lg:col-span-6">
           <div class="rounded-2xl overflow-hidden border border-outline-variant shadow-card bg-surface-alt">
             <img
-              src={SITE.heroes.vedicMaths.src}
+              src={withBase(SITE.heroes.vedicMaths.src)}
               alt={SITE.heroes.vedicMaths.alt}
               width={SITE.heroes.vedicMaths.width}
               height={SITE.heroes.vedicMaths.height}
@@ -332,7 +333,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
             </li>
           </ul>
           <div class="pt-2">
-            <a href="/table-tricks" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-card hover:opacity-95 transition-opacity">
+            <a href={withBase('/table-tricks')} class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-card hover:opacity-95 transition-opacity">
               <span>Explore Table Tricks →</span>
             </a>
           </div>
@@ -340,7 +341,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
         <div class="lg:col-span-6">
           <div class="rounded-2xl overflow-hidden border border-outline-variant shadow-card bg-surface-alt">
             <img
-              src={SITE.heroes.tableTricks.src}
+              src={withBase(SITE.heroes.tableTricks.src)}
               alt={SITE.heroes.tableTricks.alt}
               width={SITE.heroes.tableTricks.width}
               height={SITE.heroes.tableTricks.height}
@@ -380,7 +381,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
             </li>
           </ul>
           <div class="pt-2">
-            <a href="/handwriting-teacher-training" class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-card hover:opacity-95 transition-opacity">
+            <a href={withBase('/handwriting-teacher-training')} class="inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-card hover:opacity-95 transition-opacity">
               <span>View Course Details →</span>
             </a>
           </div>
@@ -388,7 +389,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
         <div class="lg:col-span-6">
           <div class="rounded-2xl overflow-hidden border border-outline-variant shadow-card bg-surface-alt">
             <img
-              src={SITE.heroes.teacherTraining.src}
+              src={withBase(SITE.heroes.teacherTraining.src)}
               alt={SITE.heroes.teacherTraining.alt}
               width={SITE.heroes.teacherTraining.width}
               height={SITE.heroes.teacherTraining.height}
@@ -430,7 +431,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
           </p>
           <div class="rounded-2xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
             <img
-              src="/images/classes/handwriting-online/india/himachal/online-himachal-sonal.webp"
+              src={withBase('/images/classes/handwriting-online/india/himachal/online-himachal-sonal.webp')}
               alt="Student participating in live Online Classes showing neat handwriting"
               width="1076"
               height="651"
@@ -446,7 +447,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
           </p>
           <div class="rounded-2xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
             <img
-              src="/images/classes/handwriting-offline/offline-pune-2.webp"
+              src={withBase('/images/classes/handwriting-offline/offline-pune-2.webp')}
               alt="Alpana Daga guiding students in Offline Classes in Pune"
               width="2688"
               height="1512"
@@ -467,7 +468,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
           <span class="inline-block text-xs font-bold uppercase tracking-wider text-accent mb-1">Watch &amp; Hear</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary">Student &amp; Trainer Video Stories</h2>
         </div>
-        <a href="/results" class="text-sm sm:text-base font-bold text-accent hover:underline">View All Results →</a>
+        <a href={withBase('/results')} class="text-sm sm:text-base font-bold text-accent hover:underline">View All Results →</a>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -487,7 +488,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
         <div class="md:col-span-4 flex flex-col items-center text-center gap-3">
           <div class="p-1.5 bg-surface rounded-2xl border border-outline-variant shadow-sm w-44 sm:w-52">
             <img
-              src={SITE.founder.image.src}
+              src={withBase(SITE.founder.image.src)}
               alt={SITE.founder.image.alt}
               width={SITE.founder.image.width}
               height={SITE.founder.image.height}
@@ -529,7 +530,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
           <span class="inline-block text-xs font-bold uppercase tracking-wider text-whatsapp mb-1">Verified Parent Messages</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary">Trusted by Parents on WhatsApp</h2>
         </div>
-        <a href="/results#reviews" class="text-sm sm:text-base font-bold text-accent hover:underline">Read All Reviews →</a>
+        <a href={withBase('/results#reviews')} class="text-sm sm:text-base font-bold text-accent hover:underline">Read All Reviews →</a>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">

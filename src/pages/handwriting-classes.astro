@@ -6,6 +6,7 @@ import ContactSection from '../components/ContactSection.astro';
 import VideoCard from '../components/VideoCard.astro';
 import InkPhrase from '../components/InkPhrase.astro';
 import { SITE, BEFORE_AFTER_PAIRS, GALLERIES, VIDEOS, FAQS, faqJsonLd, waLink } from '../data/site.js';
+import { withBase } from '../utils/url.ts';
 
 const scripts = [
   { name: 'English Cursive Writing', desc: 'Flowing letter connections, uniform slant, and steady rhythm for effortless daily writing.', tag: 'English', icon: 'edit' },
@@ -70,7 +71,7 @@ const benefits = [
       <div class="lg:col-span-6" data-parallax="0.06">
         <div class="hero-settle relative rounded-3xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
           <img
-            src={SITE.heroes.handwriting.src}
+            src={withBase(SITE.heroes.handwriting.src)}
             alt={SITE.heroes.handwriting.alt}
             width={SITE.heroes.handwriting.width}
             height={SITE.heroes.handwriting.height}
@@ -121,7 +122,7 @@ const benefits = [
             Drag the center handle on each notebook to compare student handwriting before and after guided training.
           </p>
         </div>
-        <a href="/results" class="text-sm font-bold text-accent hover:underline">View All Results →</a>
+        <a href={withBase('/results')} class="text-sm font-bold text-accent hover:underline">View All Results →</a>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -170,7 +171,7 @@ const benefits = [
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {GALLERIES.offlinePune.map((img, idx) => (
           <figure class="reveal card-lift rounded-2xl overflow-hidden shadow-card border border-outline-variant bg-surface-alt" style={`--reveal-delay: ${idx * 80}ms;`}>
-            <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-auto aspect-[4/3] object-cover" />
+            <img src={withBase(img.src)} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-auto aspect-[4/3] object-cover" />
             <figcaption class="px-4 py-3 text-sm font-semibold text-primary">Offline Classes in {SITE.address}</figcaption>
           </figure>
         ))}
@@ -182,7 +183,7 @@ const benefits = [
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {GALLERIES.onlineInternational.map((img, idx) => (
             <figure class="reveal card-lift rounded-2xl overflow-hidden shadow-card border border-outline-variant bg-surface-alt flex flex-col" style={`--reveal-delay: ${(idx % 4) * 55}ms;`}>
-              <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full aspect-[4/3] object-cover" />
+              <img src={withBase(img.src)} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full aspect-[4/3] object-cover" />
               <figcaption class="px-3 py-2 text-xs font-bold text-primary">{img.label}</figcaption>
             </figure>
           ))}
@@ -195,7 +196,7 @@ const benefits = [
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {GALLERIES.onlineIndia.map((img, idx) => (
             <figure class="reveal card-lift rounded-2xl overflow-hidden shadow-card border border-outline-variant bg-surface-alt flex flex-col" style={`--reveal-delay: ${(idx % 4) * 50}ms;`}>
-              <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full aspect-[4/3] object-cover" />
+              <img src={withBase(img.src)} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full aspect-[4/3] object-cover" />
               <figcaption class="px-3 py-2 text-xs font-bold text-primary">{img.label}</figcaption>
             </figure>
           ))}

@@ -1,12 +1,15 @@
 ---
+import { withBase } from '../utils/url.ts';
+
 interface Props {
   src?: string;
 }
 
 const { src = '/audio/edu-music.mp3' } = Astro.props;
+const audioSrc = withBase(src);
 ---
 
-<audio id="intro-music" src={src} preload="auto" loop></audio>
+<audio id="intro-music" src={audioSrc} preload="auto" loop></audio>
 
 <button
   id="music-toggle"

@@ -5,6 +5,7 @@ import ContactSection from '../components/ContactSection.astro';
 import VideoCard from '../components/VideoCard.astro';
 import InkPhrase from '../components/InkPhrase.astro';
 import { SITE, GALLERIES, VIDEOS, FAQS, faqJsonLd, waLink } from '../data/site.js';
+import { withBase } from '../utils/url.ts';
 
 const modules = [
   { num: '01', title: 'Fast Addition & Subtraction', desc: 'Mental grouping techniques to calculate quickly without finger-counting.' },
@@ -65,7 +66,7 @@ const benefits = [
       <div class="lg:col-span-6" data-parallax="0.06">
         <div class="hero-settle rounded-3xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
           <img
-            src={SITE.heroes.vedicMaths.src}
+            src={withBase(SITE.heroes.vedicMaths.src)}
             alt={SITE.heroes.vedicMaths.alt}
             width={SITE.heroes.vedicMaths.width}
             height={SITE.heroes.vedicMaths.height}
@@ -131,7 +132,7 @@ const benefits = [
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
         {GALLERIES.vedicMaths.map((img, idx) => (
           <figure class="reveal card-lift rounded-2xl overflow-hidden shadow-card border border-outline-variant bg-surface" style={`--reveal-delay: ${idx * 65}ms;`}>
-            <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-auto aspect-[4/5] object-cover" />
+            <img src={withBase(img.src)} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-auto aspect-[4/5] object-cover" />
           </figure>
         ))}
       </div>

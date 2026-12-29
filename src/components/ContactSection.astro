@@ -1,5 +1,6 @@
 ---
 import { SITE, waLink } from '../data/site.js';
+import { withBase } from '../utils/url.ts';
 
 interface Props {
   heading?: string;
@@ -34,7 +35,7 @@ const visibleContacts = showSudarshan
 
       <div class="rounded-2xl overflow-hidden border border-outline-variant shadow-card bg-surface-alt">
         <img
-          src="/images/classes/handwriting-offline/offline-pune-2.webp"
+          src={withBase('/images/classes/handwriting-offline/offline-pune-2.webp')}
           alt="Offline Classes in Pune at Alpannas Creative Academy"
           width="2688"
           height="1512"

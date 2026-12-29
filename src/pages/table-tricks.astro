@@ -5,6 +5,7 @@ import ContactSection from '../components/ContactSection.astro';
 import VideoCard from '../components/VideoCard.astro';
 import InkPhrase from '../components/InkPhrase.astro';
 import { SITE, VIDEOS, FAQS, faqJsonLd, waLink } from '../data/site.js';
+import { withBase } from '../utils/url.ts';
 
 const steps = [
   { num: '01', title: 'Spot the Pattern', desc: 'Replace blind cramming with simple, visual number patterns children actually enjoy.' },
@@ -64,7 +65,7 @@ const benefits = [
       <div class="lg:col-span-6" data-parallax="0.06">
         <div class="hero-settle rounded-3xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
           <img
-            src={SITE.heroes.tableTricks.src}
+            src={withBase(SITE.heroes.tableTricks.src)}
             alt={SITE.heroes.tableTricks.alt}
             width={SITE.heroes.tableTricks.width}
             height={SITE.heroes.tableTricks.height}

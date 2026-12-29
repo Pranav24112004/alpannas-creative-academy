@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import StickyActionBar from '../components/StickyActionBar.astro';
 import IntroMusic from '../components/IntroMusic.astro';
 import { SITE, localBusinessJsonLd } from '../data/site.js';
+import { withBase } from '../utils/url.ts';
 
 interface Props {
   title: string;
@@ -24,9 +25,10 @@ const {
   preloadImage,
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, SITE.url).href;
-const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE.url).href;
-const isBrainyWood = Astro.url.pathname.startsWith('/memory-techniques-brainywood');
+const siteOrigin = Astro.site?.origin ?? 'https://pranav24112004.github.io';
+const canonicalUrl = new URL(withBase(canonicalPath), siteOrigin).href;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(withBase(ogImage), siteOrigin).href;
+const isBrainyWood = Astro.url.pathname.includes('/memory-techniques-brainywood');
 const schemas = [
   localBusinessJsonLd(isBrainyWood),
   ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []),
@@ -41,7 +43,7 @@ const schemas = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/png" href={SITE.brand.logo.src} />
+    <link rel="icon" type="image/png" href={withBase(SITE.brand.logo.src)} />
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
@@ -55,7 +57,7 @@ const schemas = [
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+    {preloadImage && <link rel="preload" as="image" href={withBase(preloadImage)} fetchpriority="high" />}
 
     <!-- Google Fonts: Fraunces, Mukta, Playwrite IN, Material Symbols -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
