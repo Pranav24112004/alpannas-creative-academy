@@ -211,11 +211,11 @@ export const REVIEWS = [
 export const FEATURED_REVIEWS = REVIEWS.filter((r) => r.featured);
 
 export const GALLERIES = {
-  brainywood: [
-    { src: '/images/classes/brainywood/brainywood-1.webp', width: 1600, height: 728, alt: 'BrainyWood Memory Techniques workshop session 1' },
-    { src: '/images/classes/brainywood/brainywood-2.webp', width: 1600, height: 728, alt: 'BrainyWood Memory Techniques workshop session 2' },
-    { src: '/images/classes/brainywood/brainywood-3.webp', width: 1600, height: 728, alt: 'BrainyWood Memory Techniques workshop session 3' },
-    { src: '/images/classes/brainywood/brainywood-4.webp', width: 728, height: 1600, alt: 'BrainyWood Memory Techniques student session' },
+  schoolHandwriting: [
+    { src: '/images/classes/brainywood/brainywood-1.webp', width: 1600, height: 728, alt: 'Alpana Daga conducting a handwriting class at school (session 1)' },
+    { src: '/images/classes/brainywood/brainywood-2.webp', width: 1600, height: 728, alt: 'Alpana Daga conducting a handwriting class at school (session 2)' },
+    { src: '/images/classes/brainywood/brainywood-3.webp', width: 1600, height: 728, alt: 'Alpana Daga teaching ruled-line handwriting at a school classroom' },
+    { src: '/images/classes/brainywood/brainywood-4.webp', width: 728, height: 1600, alt: 'Students attending a handwriting improvement session taken at school' },
   ],
   vedicMaths: [
     { src: '/images/classes/vedic-maths/vedic-maths-1.webp', width: 996, height: 1372, alt: 'Vedic Maths practice session 1' },
@@ -267,14 +267,12 @@ export const GALLERIES = {
 };
 
 export const VIDEOS = {
-  brainywood: [
+  handwriting: [
     {
       src: '/videos/brainywood/brainywood-video.mp4',
-      title: 'BrainyWood Memory Techniques in Action',
-      caption: 'See how visual memory strategies make revision faster and stress-free.',
+      title: 'Handwriting Class at School',
+      caption: 'Alpana Daga conducting a live handwriting improvement session for school students.',
     },
-  ],
-  handwriting: [
     {
       src: '/videos/handwriting-classes/handwriting-class-video.mp4',
       title: 'Inside Our Handwriting Classes',

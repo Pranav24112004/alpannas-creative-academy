@@ -1,0 +1,118 @@
+---
+---
+
+<div id="ink-cursor-ring" class="ink-cursor-ring" aria-hidden="true"></div>
+<div id="ink-cursor-dot" class="ink-cursor-dot" aria-hidden="true"></div>
+
+<style is:global>
+  .ink-cursor-ring,
+  .ink-cursor-dot {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 90;
+    border-radius: 9999px;
+    transform: translate(-100px, -100px);
+    will-change: transform, width, height, background-color, border-color;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ink-cursor-ring {
+      display: block;
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      margin-top: -17px;
+      border: 2px solid rgba(184, 18, 122, 0.55);
+      background-color: rgba(11, 61, 145, 0.04);
+      transition:
+        width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        margin 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        opacity 0.2s ease;
+    }
+
+    .ink-cursor-ring.is-hovering {
+      width: 56px;
+      height: 56px;
+      margin-left: -28px;
+      margin-top: -28px;
+      border-color: rgba(11, 61, 145, 0.65);
+      background-color: rgba(184, 18, 122, 0.11);
+    }
+
+    .ink-cursor-dot {
+      display: block;
+      width: 7px;
+      height: 7px;
+      margin-left: -3.5px;
+      margin-top: -3.5px;
+      background-color: #b8127a;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .ink-cursor-ring.is-hidden,
+    .ink-cursor-dot.is-hidden {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const canHover =
+      window.matchMedia &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!canHover) return;
+
+    const ring = document.getElementById('ink-cursor-ring');
+    const dot = document.getElementById('ink-cursor-dot');
+    if (!ring || !dot) return;
+
+    let tx = -100;
+    let ty = -100;
+    let rx = -100;
+    let ry = -100;
+    let active = false;
+
+    const hoverSelector = 'a, button, summary, input[type="range"], .card-lift, .review-card, .ba-slider, .map-chip, .globe-chip';
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        if (!active) {
+          active = true;
+          rx = tx;
+          ry = ty;
+          ring.classList.remove('is-hidden');
+          dot.classList.remove('is-hidden');
+        }
+        dot.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+        const overInteractive = Boolean(e.target && e.target.closest && e.target.closest(hoverSelector));
+        ring.classList.toggle('is-hovering', overInteractive);
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('pointerleave', () => {
+      ring.classList.add('is-hidden');
+      dot.classList.add('is-hidden');
+    });
+
+    const tick = () => {
+      rx += (tx - rx) * 0.16;
+      ry += (ty - ry) * 0.16;
+      ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  })();
+</script>
+

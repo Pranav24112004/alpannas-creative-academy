@@ -4,6 +4,8 @@ import FaqAccordion from '../components/FaqAccordion.astro';
 import ContactSection from '../components/ContactSection.astro';
 import VideoCard from '../components/VideoCard.astro';
 import InkPhrase from '../components/InkPhrase.astro';
+import HeroDecor from '../components/HeroDecor.astro';
+import HighlightMarquee from '../components/HighlightMarquee.astro';
 import { SITE, VIDEOS, FAQS, faqJsonLd, waLink } from '../data/site.js';
 import { withBase } from '../utils/url.ts';
 
@@ -30,15 +32,14 @@ const benefits = [
 >
   <!-- Hero -->
   <section class="relative overflow-hidden bg-surface pt-10 pb-16 lg:pt-14 lg:pb-20">
-    <span class="ink-dot-a hidden sm:block absolute top-14 left-[5%] w-3 h-3 rounded-full bg-accent/20 pointer-events-none" aria-hidden="true"></span>
-    <span class="ink-dot-b hidden lg:block absolute bottom-12 right-[6%] w-3.5 h-3.5 rounded-full bg-gold/25 pointer-events-none" aria-hidden="true"></span>
+    <HeroDecor tone="magenta" />
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="hero-enter lg:col-span-6 flex flex-col gap-5">
         <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-surface-blush text-accent text-xs font-bold uppercase tracking-wider">
           1 to 99 Tables · Pattern-Based · No Rote Stress
         </span>
         <h1 class="font-display text-4xl sm:text-5xl font-bold text-primary leading-[1.08] text-balance">
-          <InkPhrase variant="arc">Table Tricks</InkPhrase> Classes for Effortless Multiplication Mastery
+          <InkPhrase variant="arc" sparkle={true}><span class="ink-gradient-sheen">Table Tricks</span></InkPhrase> Classes for Effortless Multiplication Mastery
         </h1>
         <p class="text-base sm:text-lg text-on-surface-variant leading-relaxed">
           Playful, pattern-based techniques that help young learners recall multiplication tables from 1 to 99 quickly and confidently without stressful rote memorization.
@@ -62,7 +63,7 @@ const benefits = [
         </p>
       </div>
 
-      <div class="lg:col-span-6" data-parallax="0.06">
+      <div class="lg:col-span-6" data-tilt-hero data-scrub-hero>
         <div class="hero-settle rounded-3xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
           <img
             src={withBase(SITE.heroes.tableTricks.src)}
@@ -78,8 +79,12 @@ const benefits = [
   </section>
 
   <!-- How Table Tricks Work -->
-  <section id="how-it-works" class="bg-surface-alt py-16 lg:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+  <HighlightMarquee variant="navy" />
+  <section id="how-it-works" class="relative overflow-hidden bg-surface-alt py-16 lg:py-20">
+    <div class="watermark-word absolute top-6 left-0 text-primary/[0.045]" data-watermark="right" aria-hidden="true">
+      TABLES
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
       <div class="max-w-2xl">
         <span class="text-xs font-bold uppercase tracking-wider text-accent">3 Simple Steps</span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary mt-1">How Table Tricks Work</h2>
@@ -100,8 +105,11 @@ const benefits = [
   </section>
 
   <!-- Key Benefits -->
-  <section class="bg-surface py-16 lg:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+  <section class="relative overflow-hidden bg-surface py-16 lg:py-20">
+    <div class="watermark-word absolute bottom-8 right-0 text-accent/[0.045]" data-watermark="left" aria-hidden="true">
+      PATTERNS
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
       <div class="max-w-2xl">
         <span class="text-xs font-bold uppercase tracking-wider text-secondary-text">Confidence Early</span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary mt-1">Key Benefits</h2>
@@ -124,8 +132,11 @@ const benefits = [
   </section>
 
   <!-- Videos -->
-  <section class="bg-surface-blush py-16 lg:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+  <section class="relative overflow-hidden bg-surface-blush py-16 lg:py-20">
+    <div class="watermark-word absolute top-4 left-0 text-secondary/[0.055]" data-watermark="right" aria-hidden="true">
+      FLUENCY
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
       <div class="max-w-2xl">
         <span class="text-xs font-bold uppercase tracking-wider text-accent">Watch Practice</span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary mt-1">Interactive Learning, Online &amp; Offline</h2>

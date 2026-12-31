@@ -6,6 +6,9 @@ import ContactSection from '../components/ContactSection.astro';
 import VideoCard from '../components/VideoCard.astro';
 import InkPhrase from '../components/InkPhrase.astro';
 import GlobalGlobe from '../components/GlobalGlobe.astro';
+import HighlightMarquee from '../components/HighlightMarquee.astro';
+import SplashCurtain from '../components/SplashCurtain.astro';
+import HeroCanvas from '../components/HeroCanvas.astro';
 import { SITE, STATS, BEFORE_AFTER_PAIRS, FEATURED_REVIEWS, VIDEOS, waLink } from '../data/site.js';
 import { withBase } from '../utils/url.ts';
 
@@ -13,7 +16,7 @@ const leadPair = BEFORE_AFTER_PAIRS[0];
 const homeVideos = [
   VIDEOS.handwriting[0],
   VIDEOS.vedicMaths[0],
-  VIDEOS.brainywood[0],
+  VIDEOS.tables[0],
 ];
 const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE (Dubai)', 'USA'];
 ---
@@ -24,41 +27,62 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
   ogImage={SITE.founder.image.src}
   preloadImage={SITE.founder.image.src}
 >
-  <!-- 1. Layered Editorial Hero -->
-  <section class="relative overflow-hidden bg-surface pt-10 pb-16 lg:pt-14 lg:pb-20">
-    <!-- Ambient Drifting Ink Dots -->
-    <span class="ink-dot-a hidden sm:block absolute top-12 left-[6%] w-3 h-3 rounded-full bg-accent/20 pointer-events-none" aria-hidden="true"></span>
-    <span class="ink-dot-b hidden sm:block absolute bottom-16 left-[42%] w-2.5 h-2.5 rounded-full bg-secondary/25 pointer-events-none" aria-hidden="true"></span>
-    <span class="ink-dot-a hidden lg:block absolute top-20 right-[4%] w-4 h-4 rounded-full bg-gold/20 pointer-events-none" aria-hidden="true"></span>
+  <SplashCurtain />
+
+  <!-- 1. Energetic Layered Editorial Hero -->
+  <section class="relative overflow-hidden bg-surface pt-10 pb-14 lg:pt-14 lg:pb-16">
+    <!-- Rich Animated Warm Notebook Background + Live Interactive Canvas -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
+      <div class="hero-paper-grid absolute inset-0"></div>
+      <HeroCanvas />
+
+      <!-- 3 Morphing Watercolor / Ink Blobs -->
+      <div class="wc-blob-1 absolute -top-24 -left-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] blur-3xl" style="background: rgba(11, 61, 145, 0.08);" data-parallax="0.14"></div>
+      <div class="wc-blob-2 absolute top-12 right-[-6rem] w-80 h-80 sm:w-[30rem] sm:h-[30rem] blur-3xl" style="background: rgba(184, 18, 122, 0.08);" data-parallax="-0.12"></div>
+      <div class="wc-blob-3 absolute -bottom-24 left-[28%] w-72 h-72 sm:w-96 sm:h-96 blur-3xl" style="background: rgba(28, 134, 200, 0.10);" data-parallax="0.09"></div>
+    </div>
 
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
       <!-- Left (6 cols) -->
       <div class="lg:col-span-6 flex flex-col gap-5 sm:gap-6">
-        <div class="hero-enter flex flex-col sm:flex-row sm:items-center gap-4" style="--hero-delay: 40ms;">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
           <img
             src={withBase(SITE.brand.logo.src)}
             alt={SITE.brand.logo.alt}
             width={SITE.brand.logo.width}
             height={SITE.brand.logo.height}
             fetchpriority="high"
-            class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl object-contain bg-surface p-1.5 border border-outline-variant shadow-card shrink-0"
+            class="hero-enter w-32 h-32 sm:w-36 sm:h-36 rounded-2xl object-contain bg-surface p-1.5 border border-outline-variant shadow-card shrink-0"
+            style="--hero-delay: 40ms;"
           />
-          <div class="notebook-rule py-1 flex-1">
-            <p class="font-script-accent text-base sm:text-lg text-accent leading-relaxed">
+          <div class="relative py-2 flex-1">
+            <!-- Self-drawing blue ruled lines behind script tagline -->
+            <span class="ruled-bg-line absolute left-0 right-0 top-[26px] h-px bg-[#C9DAF2]" style="--rule-delay: 180ms;" aria-hidden="true"></span>
+            <span class="ruled-bg-line absolute left-0 right-0 top-[54px] h-px bg-[#C9DAF2]" style="--rule-delay: 300ms;" aria-hidden="true"></span>
+            <span class="ruled-bg-line absolute left-0 right-0 top-[82px] h-px bg-[#C9DAF2] sm:hidden" style="--rule-delay: 420ms;" aria-hidden="true"></span>
+            <p class="script-ink-sweep relative font-script-accent text-base sm:text-lg text-accent leading-[28px]">
               {SITE.subtitle}
             </p>
           </div>
         </div>
 
-        <h1 class="hero-enter font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-primary leading-[1.08] text-balance" style="--hero-delay: 120ms;">
-          Where <InkPhrase variant="sweep" delay={460}>Neat Handwriting</InkPhrase> Meets Sharp Minds
+        <!-- Staggered Word-by-Word Masked Headline Pop + Hand-Drawn Ink Underline + Pen Spark -->
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-primary leading-[1.12] text-balance">
+          <span class="word-mask"><span class="word-pop" style="--word-delay: 60ms;">Where</span></span>{' '}
+          <InkPhrase variant="sweep" delay={560} sparkle={true}>
+            <span class="word-mask"><span class="word-pop" style="--word-delay: 140ms;"><span class="ink-gradient-sheen">Neat</span></span></span>{' '}
+            <span class="word-mask"><span class="word-pop" style="--word-delay: 220ms;"><span class="ink-gradient-sheen">Handwriting</span></span></span>
+          </InkPhrase>{' '}
+          <span class="word-mask"><span class="word-pop" style="--word-delay: 300ms;">Meets</span></span>{' '}
+          <span class="word-mask"><span class="word-pop" style="--word-delay: 380ms;">Sharp</span></span>{' '}
+          <span class="word-mask"><span class="word-pop" style="--word-delay: 460ms;">Minds</span></span>
         </h1>
 
-        <p class="hero-enter text-base sm:text-lg text-on-surface-variant max-w-xl leading-relaxed" style="--hero-delay: 220ms;">
+        <p class="hero-enter text-base sm:text-lg text-on-surface-variant max-w-xl leading-relaxed" style="--hero-delay: 520ms;">
           Handwriting Improvement (6 scripts), BrainyWood Memory Techniques, Vedic Maths, Table Tricks &amp; Govt. Certified Teacher Training — live in Online Classes worldwide and Offline Classes in {SITE.address}.
         </p>
 
-        <div class="hero-enter flex flex-wrap items-center gap-4 pt-1" style="--hero-delay: 300ms;">
+        <div class="hero-enter flex flex-wrap items-center gap-4 pt-1" style="--hero-delay: 620ms;">
           <a
             href={waLink()}
             target="_blank"
@@ -76,17 +100,38 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
           </a>
         </div>
 
-        <p class="text-sm font-medium text-on-surface-variant pt-1">
+        <p class="hero-enter text-sm font-medium text-on-surface-variant pt-1" style="--hero-delay: 700ms;">
           {SITE.certification} · Live Online &amp; Offline Batches in {SITE.address} · Flexible Timings
         </p>
       </div>
 
-      <!-- Right (6 cols): Layered Visual Composition with ISO, Govt., & 20+ Yrs Seals -->
-      <div class="lg:col-span-6 relative flex justify-center py-4 px-4 sm:px-6">
-        <div class="relative w-full max-w-[260px] sm:max-w-[310px]" data-parallax="0.06">
-          <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl bg-primary-container" data-parallax="0.1" aria-hidden="true"></div>
+      <!-- Right (6 cols): Scrubbed Diagonal Wipe Frame + Spinning Circular Text Ring + Back-Stack Sheets -->
+      <div class="lg:col-span-6 relative flex justify-center py-8 px-6 sm:px-10">
+        <div class="relative w-full max-w-[260px] sm:max-w-[310px]" data-tilt-hero data-scrub-hero>
+          <!-- Continuously Rotating Circular SVG Text Ring (18s loop) -->
+          <div class="hidden sm:block absolute -top-14 -right-14 w-32 h-32 pointer-events-none select-none z-0 opacity-80" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="spin-text-ring w-full h-full">
+              <defs>
+                <path id="hero-ring-path" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <text fill="#0B3D91" font-family="Mukta, sans-serif" font-size="8.2" font-weight="700" letter-spacing="1.6">
+                <textPath href="#hero-ring-path">• SPARK YOUR CREATIVITY • EST. PUNE • 1000+ STUDENTS </textPath>
+              </text>
+            </svg>
+          </div>
 
-          <div class="hero-settle relative rounded-3xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
+          <!-- Animated Back-Stack Notebook Sheets swaying in opposite directions -->
+          <div
+            class="paper-sheet-blush absolute inset-0 rounded-3xl bg-[#FDF2F8] border border-accent/15 shadow-sm"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="paper-sheet-sky absolute inset-0 rounded-3xl bg-[#E8EEF7] border border-primary/15 shadow-sm"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Main Floating Hero Portrait with Bold Diagonal Clip-Path Wipe -->
+          <div class="home-hero-wipe relative rounded-3xl overflow-hidden shadow-editorial border-2 border-white bg-surface-alt">
             <img
               src={withBase(SITE.founder.image.src)}
               alt={SITE.founder.image.alt}
@@ -98,7 +143,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
           </div>
 
           <!-- Top-Right: ISO 9001:2015 Badge -->
-          <div class="absolute -top-4 -right-3 sm:-top-5 sm:-right-4 w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full bg-surface p-1 shadow-editorial ring-2 ring-primary/15">
+          <div class="float-badge-1 absolute -top-5 -right-4 sm:-top-6 sm:-right-5 w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full bg-surface p-1 shadow-editorial ring-2 ring-primary/15">
             <img
               src={withBase(SITE.brand.iso.src)}
               alt={SITE.brand.iso.alt}
@@ -108,8 +153,20 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
             />
           </div>
 
+          <!-- Top-Left Orbit Chip: 6 Scripts -->
+          <div class="orbit-chip-a hidden sm:inline-flex items-center gap-1.5 absolute top-5 -left-6 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-outline-variant text-xs font-bold text-primary">
+            <span class="w-2 h-2 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+            <span>6 Scripts</span>
+          </div>
+
+          <!-- Middle-Right Orbit Chip: Online Worldwide -->
+          <div class="orbit-chip-b hidden sm:inline-flex items-center gap-1.5 absolute top-[46%] -right-6 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-outline-variant text-xs font-bold text-primary">
+            <span class="w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+            <span>Online Worldwide</span>
+          </div>
+
           <!-- Bottom-Left: Govt. Certified Seal -->
-          <div class="absolute -bottom-4 -left-3 sm:-bottom-5 sm:-left-4 w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full ring-2 ring-white shadow-editorial">
+          <div class="float-badge-2 absolute -bottom-5 -left-4 sm:-bottom-6 sm:-left-5 w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full ring-2 ring-white shadow-editorial">
             <svg viewBox="0 0 88 88" class="w-full h-full block" role="img" aria-label="Govt. Certified Trainer">
               <circle cx="44" cy="44" r="44" fill="#FEF3C7" />
               <circle cx="44" cy="44" r="40.5" fill="none" stroke="#D97706" stroke-width="2" />
@@ -122,7 +179,7 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
           </div>
 
           <!-- Bottom-Right: 20+ Years Seal -->
-          <div class="absolute -bottom-4 -right-3 sm:-bottom-5 sm:-right-4 w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full ring-2 ring-white shadow-editorial">
+          <div class="float-badge-3 absolute -bottom-5 -right-4 sm:-bottom-6 sm:-right-5 w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-full ring-2 ring-white shadow-editorial">
             <svg viewBox="0 0 88 88" class="w-full h-full block" role="img" aria-label="20+ Years Experience">
               <circle cx="44" cy="44" r="44" fill="#B8127A" />
               <circle cx="44" cy="44" r="38" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="4 2.5" opacity="0.9" />
@@ -133,6 +190,18 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
         </div>
       </div>
     </div>
+
+    <!-- Clean Animated Scroll-Down Cue (Desktop) -->
+    <a
+      href="#stats-strip"
+      aria-label="Scroll down to academy milestones"
+      class="scroll-cue-wrap hidden lg:flex flex-col items-center gap-1.5 mt-8 mx-auto w-fit text-primary/65 hover:text-accent transition-colors relative z-10"
+    >
+      <span class="text-[11px] font-bold uppercase tracking-widest">Scroll to explore</span>
+      <span class="w-5 h-8 rounded-full border-2 border-current flex justify-center pt-1.5">
+        <span class="scroll-wheel-dot w-1 h-2 rounded-full bg-current"></span>
+      </span>
+    </a>
   </section>
 
   <!-- 2. Curved Wave Divider + Bold Ink Navy Stats Band -->
@@ -163,9 +232,15 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
     </div>
   </section>
 
+  <!-- Continuous Smooth Marquee Strip -->
+  <HighlightMarquee variant="blush" />
+
   <!-- 3. Interactive Programs Showcase (Warm Cream #FBF8F3) -->
-  <section id="programs" class="bg-surface-alt py-16 lg:py-24">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+  <section id="programs" class="relative overflow-hidden bg-surface-alt py-16 lg:py-24">
+    <div class="watermark-word absolute top-6 left-0 text-primary/[0.045]" data-watermark="right" aria-hidden="true">
+      HANDWRITING
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
       <div class="max-w-2xl">
         <span class="inline-block text-xs font-bold uppercase tracking-wider text-accent mb-1.5">Our Programs</span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary">Programs Built for Lasting Confidence</h2>
@@ -255,15 +330,33 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
           </div>
         </div>
         <div class="lg:col-span-6">
-          <div class="rounded-2xl overflow-hidden border border-outline-variant shadow-card bg-surface-alt">
-            <img
-              src={withBase('/images/classes/brainywood/brainywood-1.webp')}
-              alt="BrainyWood Memory Techniques workshop session"
-              width="1600"
-              height="728"
-              loading="lazy"
-              class="w-full h-auto aspect-[4/3] object-cover"
-            />
+          <div class="rounded-2xl border border-outline-variant shadow-card bg-surface-alt p-6 sm:p-8 flex flex-col gap-5">
+            <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-surface border border-primary/20 text-primary text-xs font-bold">
+              <span class="material-symbols-outlined text-base text-accent shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+              <span>Authorized BrainyWood Franchise Partner</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-surface rounded-xl p-4 border border-outline-variant">
+                <span class="material-symbols-outlined text-2xl text-secondary mb-1" aria-hidden="true">psychology</span>
+                <p class="font-display font-bold text-primary text-base">Visual Recall</p>
+                <p class="text-xs text-on-surface-variant mt-0.5">Remember answers &amp; dates</p>
+              </div>
+              <div class="bg-surface rounded-xl p-4 border border-outline-variant">
+                <span class="material-symbols-outlined text-2xl text-accent mb-1" aria-hidden="true">center_focus_strong</span>
+                <p class="font-display font-bold text-primary text-base">Sharper Focus</p>
+                <p class="text-xs text-on-surface-variant mt-0.5">Shorter study sessions</p>
+              </div>
+              <div class="bg-surface rounded-xl p-4 border border-outline-variant">
+                <span class="material-symbols-outlined text-2xl text-gold mb-1" aria-hidden="true">lightbulb</span>
+                <p class="font-display font-bold text-primary text-base">Creativity</p>
+                <p class="text-xs text-on-surface-variant mt-0.5">Playful associations</p>
+              </div>
+              <div class="bg-surface rounded-xl p-4 border border-outline-variant">
+                <span class="material-symbols-outlined text-2xl text-primary mb-1" aria-hidden="true">self_improvement</span>
+                <p class="font-display font-bold text-primary text-base">Calm Exams</p>
+                <p class="text-xs text-on-surface-variant mt-0.5">Stress-free revision</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -403,8 +496,11 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
   </section>
 
   <!-- 4. Students Learning Worldwide (World Map + Online / Offline Toggle) -->
-  <section id="worldwide" class="bg-surface py-16 lg:py-24">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+  <section id="worldwide" class="relative overflow-hidden bg-surface py-16 lg:py-24">
+    <div class="watermark-word absolute bottom-8 right-0 text-accent/[0.045]" data-watermark="left" aria-hidden="true">
+      CONFIDENCE
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 flex flex-col gap-5">
         <div>
           <span class="inline-block text-xs font-bold uppercase tracking-wider text-secondary-text mb-1">Global Reach</span>
@@ -415,45 +511,132 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
         <GlobalGlobe />
       </div>
 
-      <div class="lg:col-span-5 flex flex-col gap-5">
-        <div class="inline-flex p-1 bg-surface-alt rounded-full border border-outline-variant self-start" role="tablist" aria-label="Class mode">
+      <div class="reveal lg:col-span-5 flex flex-col gap-5">
+        <div class="inline-flex p-1.5 bg-surface-alt rounded-full border border-outline-variant shadow-sm self-start" role="tablist" aria-label="Class mode">
           <button role="tab" id="tab-online" aria-selected="true" aria-controls="panel-online" tabindex="0" class="mode-tab px-4 py-2 rounded-full bg-accent text-on-accent text-sm font-semibold cursor-pointer">
             Online Classes
           </button>
-          <button role="tab" id="tab-offline" aria-selected="false" aria-controls="panel-offline" tabindex="-1" class="mode-tab px-4 py-2 rounded-full bg-transparent text-primary text-sm font-semibold cursor-pointer">
+          <button role="tab" id="tab-offline" aria-selected="false" aria-controls="panel-offline" tabindex="-1" class="mode-tab px-4 py-2 rounded-full bg-transparent text-primary text-sm font-semibold hover:bg-surface cursor-pointer">
             Offline Classes in {SITE.address}
           </button>
         </div>
 
+        <!-- Online Classes Panel -->
         <div role="tabpanel" id="panel-online" aria-labelledby="tab-online" class="mode-panel flex flex-col gap-4">
           <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed">
             Live interactive Online Classes with real-time observation of pencil grip, sitting posture, and notebook alignment — flexible across Indian and international time zones.
           </p>
-          <div class="rounded-2xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
-            <img
-              src={withBase('/images/classes/handwriting-online/india/himachal/online-himachal-sonal.webp')}
-              alt="Student participating in live Online Classes showing neat handwriting"
-              width="1076"
-              height="651"
-              loading="lazy"
-              class="w-full h-auto aspect-[16/10] object-cover"
-            />
+
+          <!-- Floating Photo Card with Swaying Notebook Sheet & Live Badge -->
+          <div class="relative pt-2 pb-3 px-2">
+            <div class="paper-sheet-sky absolute inset-2 rounded-3xl bg-[#E8EEF7] border border-primary/15" aria-hidden="true"></div>
+            <div class="mode-float-card card-lift relative rounded-2xl overflow-hidden shadow-editorial border-2 border-white bg-surface-alt">
+              <img
+                src={withBase('/images/classes/handwriting-online/india/himachal/online-himachal-sonal.webp')}
+                alt="Student participating in live Online Classes showing neat handwriting"
+                width="1076"
+                height="651"
+                loading="lazy"
+                class="w-full h-auto aspect-[16/10] object-cover"
+              />
+              <!-- Pulsing Live Status Pill -->
+              <div class="absolute top-3 left-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/92 backdrop-blur-md border border-outline-variant shadow-sm text-xs font-bold text-primary">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="mode-live-ping absolute inline-flex h-full w-full rounded-full bg-whatsapp-bright opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-whatsapp-bright"></span>
+                </span>
+                <span>Live Interactive</span>
+              </div>
+              <!-- Floating Corner Reach Tag -->
+              <div class="float-badge-2 absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/92 text-white text-[11px] font-bold shadow-md">
+                <span class="material-symbols-outlined text-sm text-gold-bright" aria-hidden="true">public</span>
+                <span>7 Countries</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Staggered Animated Feature Chips -->
+          <div class="flex flex-wrap gap-2">
+            <span class="mode-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-alt border border-outline-variant text-xs font-semibold text-primary" style="--chip-delay: 80ms;">
+              <span class="material-symbols-outlined text-sm text-accent" aria-hidden="true">visibility</span>
+              <span>Real-time grip check</span>
+            </span>
+            <span class="mode-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-alt border border-outline-variant text-xs font-semibold text-primary" style="--chip-delay: 170ms;">
+              <span class="material-symbols-outlined text-sm text-secondary" aria-hidden="true">schedule</span>
+              <span>Flexible time zones</span>
+            </span>
+            <span class="mode-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-alt border border-outline-variant text-xs font-semibold text-primary" style="--chip-delay: 260ms;">
+              <span class="material-symbols-outlined text-sm text-gold" aria-hidden="true">auto_awesome</span>
+              <span>Individual feedback</span>
+            </span>
+          </div>
+
+          <!-- Animated Mini Reach Strip -->
+          <div class="rounded-2xl bg-surface-blush border border-accent/20 px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-primary">
+              <span class="material-symbols-outlined text-lg text-accent" aria-hidden="true">groups</span>
+              <span>13+ Cities &amp; 7 Countries Connected</span>
+            </div>
+            <a href={waLink("Hello Alpana Ma'am, I would like to enquire about Online Class timings.")} target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-accent hover:underline shrink-0">
+              Join Live →
+            </a>
           </div>
         </div>
 
+        <!-- Offline Classes Panel -->
         <div role="tabpanel" id="panel-offline" aria-labelledby="tab-offline" hidden class="mode-panel flex flex-col gap-4">
           <p class="text-sm sm:text-base text-on-surface-variant leading-relaxed">
             Warm, guided in-person classroom sessions in our Offline Classes in {SITE.address} with flexible weekday and weekend batches.
           </p>
-          <div class="rounded-2xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
-            <img
-              src={withBase('/images/classes/handwriting-offline/offline-pune-2.webp')}
-              alt="Alpana Daga guiding students in Offline Classes in Pune"
-              width="2688"
-              height="1512"
-              loading="lazy"
-              class="w-full h-auto aspect-[16/10] object-cover"
-            />
+
+          <div class="relative pt-2 pb-3 px-2">
+            <div class="paper-sheet-blush absolute inset-2 rounded-3xl bg-[#FDF2F8] border border-accent/15" aria-hidden="true"></div>
+            <div class="mode-float-card card-lift relative rounded-2xl overflow-hidden shadow-editorial border-2 border-white bg-surface-alt">
+              <img
+                src={withBase('/images/classes/handwriting-offline/offline-pune-2.webp')}
+                alt="Alpana Daga guiding students in Offline Classes in Pune"
+                width="2688"
+                height="1512"
+                loading="lazy"
+                class="w-full h-auto aspect-[16/10] object-cover"
+              />
+              <div class="absolute top-3 left-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/92 backdrop-blur-md border border-outline-variant shadow-sm text-xs font-bold text-primary">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="mode-live-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent"></span>
+                </span>
+                <span>Studio • {SITE.address}</span>
+              </div>
+              <div class="float-badge-3 absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/92 text-white text-[11px] font-bold shadow-md">
+                <span class="material-symbols-outlined text-sm text-gold-bright" aria-hidden="true">school</span>
+                <span>In-Person</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="mode-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-alt border border-outline-variant text-xs font-semibold text-primary" style="--chip-delay: 80ms;">
+              <span class="material-symbols-outlined text-sm text-accent" aria-hidden="true">edit_note</span>
+              <span>Hands-on guidance</span>
+            </span>
+            <span class="mode-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-alt border border-outline-variant text-xs font-semibold text-primary" style="--chip-delay: 170ms;">
+              <span class="material-symbols-outlined text-sm text-secondary" aria-hidden="true">calendar_month</span>
+              <span>Weekday &amp; weekend</span>
+            </span>
+            <span class="mode-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-alt border border-outline-variant text-xs font-semibold text-primary" style="--chip-delay: 260ms;">
+              <span class="material-symbols-outlined text-sm text-gold" aria-hidden="true">location_on</span>
+              <span>{SITE.address}, India</span>
+            </span>
+          </div>
+
+          <div class="rounded-2xl bg-secondary-container/70 border border-secondary/20 px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-primary">
+              <span class="material-symbols-outlined text-lg text-secondary-text" aria-hidden="true">favorite</span>
+              <span>Warm Small-Batch Mentoring in {SITE.address}</span>
+            </div>
+            <a href={waLink("Hello Alpana Ma'am, I would like to enquire about Offline Class timings in Pune.")} target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-secondary-text hover:underline shrink-0">
+              Book Slot →
+            </a>
           </div>
         </div>
       </div>
@@ -523,8 +706,11 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
   </section>
 
   <!-- 7. Real Parent WhatsApp Reviews Trio -->
-  <section id="reviews" class="bg-surface-alt py-16 lg:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+  <section id="reviews" class="relative overflow-hidden bg-surface-alt py-16 lg:py-20">
+    <div class="watermark-word absolute top-4 left-0 text-secondary/[0.055]" data-watermark="right" aria-hidden="true">
+      CREATIVITY
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span class="inline-block text-xs font-bold uppercase tracking-wider text-whatsapp mb-1">Verified Parent Messages</span>
@@ -549,23 +735,36 @@ const countries = ['India', 'Australia', 'Myanmar', 'Norway', 'Singapore', 'UAE 
   <script is:inline>
     (function () {
       const bindTabs = (tabSel, panelSel) => {
-        const tabs = document.querySelectorAll(tabSel);
-        const panels = document.querySelectorAll(panelSel);
-        tabs.forEach((tab) => {
+        const tabs = Array.from(document.querySelectorAll(tabSel));
+        const panels = Array.from(document.querySelectorAll(panelSel));
+        let prevIdx = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
+
+        tabs.forEach((tab, nextIdx) => {
           tab.addEventListener('click', () => {
+            if (nextIdx === prevIdx) return;
+            const goingRight = nextIdx > prevIdx;
+            prevIdx = nextIdx;
+
             tabs.forEach((t) => {
               t.setAttribute('aria-selected', 'false');
               t.setAttribute('tabindex', '-1');
               t.classList.remove('bg-accent', 'text-on-accent', 'hover:opacity-95');
               t.classList.add('bg-transparent', 'text-primary', 'hover:bg-surface-alt');
             });
-            panels.forEach((p) => (p.hidden = true));
+            panels.forEach((p) => {
+              p.hidden = true;
+              p.classList.remove('from-right', 'from-left');
+            });
             tab.setAttribute('aria-selected', 'true');
             tab.setAttribute('tabindex', '0');
             tab.classList.remove('bg-transparent', 'text-primary', 'hover:bg-surface-alt');
             tab.classList.add('bg-accent', 'text-on-accent', 'hover:opacity-95');
             const target = document.getElementById(tab.getAttribute('aria-controls'));
-            if (target) target.hidden = false;
+            if (target) {
+              target.hidden = false;
+              void target.offsetWidth;
+              target.classList.add(goingRight ? 'from-right' : 'from-left');
+            }
           });
         });
       };

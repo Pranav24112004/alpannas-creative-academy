@@ -5,13 +5,15 @@ import ReviewCard from '../components/ReviewCard.astro';
 import ContactSection from '../components/ContactSection.astro';
 import VideoCard from '../components/VideoCard.astro';
 import InkPhrase from '../components/InkPhrase.astro';
+import HeroDecor from '../components/HeroDecor.astro';
+import HighlightMarquee from '../components/HighlightMarquee.astro';
 import { SITE, BEFORE_AFTER_PAIRS, REVIEWS, VIDEOS } from '../data/site.js';
 
 const showcaseVideos = [
   VIDEOS.handwriting[0],
   VIDEOS.handwriting[1],
   VIDEOS.handwriting[2],
-  VIDEOS.brainywood[0],
+  VIDEOS.handwriting[3],
   VIDEOS.vedicMaths[0],
   VIDEOS.tables[0],
 ];
@@ -24,14 +26,13 @@ const showcaseVideos = [
 >
   <!-- Hero -->
   <section class="relative overflow-hidden bg-surface pt-10 pb-14 lg:pt-14 lg:pb-16 border-b border-outline-variant/60">
-    <span class="ink-dot-a hidden sm:block absolute top-10 left-[8%] w-3 h-3 rounded-full bg-accent/20 pointer-events-none" aria-hidden="true"></span>
-    <span class="ink-dot-b hidden sm:block absolute bottom-10 right-[10%] w-3.5 h-3.5 rounded-full bg-secondary/25 pointer-events-none" aria-hidden="true"></span>
+    <HeroDecor tone="blue" />
     <div class="hero-enter relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center gap-4">
       <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-surface-blush text-accent text-xs font-bold uppercase tracking-wider">
         1,000+ Students Trained · 50+ Teachers Trained
       </span>
       <h1 class="font-display text-4xl sm:text-5xl font-bold text-primary leading-[1.08] max-w-3xl text-balance">
-        Real <InkPhrase variant="double">Student Results</InkPhrase> &amp; Parent Stories
+        Real <InkPhrase variant="double" sparkle={true}><span class="ink-gradient-sheen">Student Results</span></InkPhrase> &amp; Parent Stories
       </h1>
       <p class="text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
         Visible handwriting transformations, student experiences, and genuine parent feedback from learners across Online Classes worldwide and Offline Classes in {SITE.address}.
@@ -40,8 +41,12 @@ const showcaseVideos = [
   </section>
 
   <!-- Before & After Gallery -->
-  <section id="before-after" class="bg-surface-alt py-16 lg:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+  <HighlightMarquee variant="navy" />
+  <section id="before-after" class="relative overflow-hidden bg-surface-alt py-16 lg:py-20">
+    <div class="watermark-word absolute top-6 left-0 text-primary/[0.045]" data-watermark="right" aria-hidden="true">
+      RESULTS
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
       <div class="max-w-2xl">
         <span class="text-xs font-bold uppercase tracking-wider text-accent">Interactive Comparison</span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary mt-1">Before &amp; After Notebook Transformations</h2>
@@ -60,8 +65,11 @@ const showcaseVideos = [
   </section>
 
   <!-- Videos -->
-  <section id="videos" class="bg-surface py-16 lg:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+  <section id="videos" class="relative overflow-hidden bg-surface py-16 lg:py-20">
+    <div class="watermark-word absolute bottom-8 right-0 text-accent/[0.045]" data-watermark="left" aria-hidden="true">
+      STORIES
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
       <div class="max-w-2xl">
         <span class="text-xs font-bold uppercase tracking-wider text-secondary-text">Video Stories</span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary mt-1">Hear Directly From Students &amp; Parents</h2>
@@ -80,8 +88,11 @@ const showcaseVideos = [
   </section>
 
   <!-- Filterable Reviews Masonry Grid -->
-  <section id="reviews" class="bg-surface-blush py-16 lg:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+  <section id="reviews" class="relative overflow-hidden bg-surface-blush py-16 lg:py-20">
+    <div class="watermark-word absolute top-4 left-0 text-secondary/[0.055]" data-watermark="right" aria-hidden="true">
+      REVIEWS
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-whatsapp">Parent Feedback</span>

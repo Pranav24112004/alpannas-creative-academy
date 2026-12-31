@@ -1,0 +1,218 @@
+---
+---
+
+<canvas
+  class="hero-ink-canvas absolute inset-0 w-full h-full pointer-events-none select-none z-0"
+  aria-hidden="true"
+></canvas>
+
+<script is:inline>
+  (function () {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    const COLORS = ['#0B3D91', '#B8127A', '#1C86C8', '#D97706'];
+
+    document.querySelectorAll('.hero-ink-canvas').forEach((canvas) => {
+      if (canvas.dataset.bound === '1') return;
+      canvas.dataset.bound = '1';
+      const ctx = canvas.getContext('2d');
+      const hero = canvas.parentElement;
+      if (!ctx || !hero) return;
+
+      let w = 0;
+      let h = 0;
+      let rafId = null;
+      let running = true;
+      const mouse = { x: -9999, y: -9999, active: false };
+
+      const COUNT = window.innerWidth < 640 ? 22 : 34;
+      const particles = [];
+      const ribbons = [];
+
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const nextW = Math.max(1, Math.round(rect.width));
+        const nextH = Math.max(1, Math.round(rect.height));
+        if (nextW === w && nextH === h && canvas.width === Math.round(nextW * dpr)) return;
+        w = nextW;
+        h = nextH;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ribbons.forEach((rb, r) => (rb.baseY = h * (0.28 + r * 0.24)));
+      };
+
+      const seed = () => {
+        particles.length = 0;
+        for (let i = 0; i < COUNT; i++) {
+          const kind = i % 5 === 0 ? 'spark' : i % 7 === 0 ? 'ring' : 'dot';
+          particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.65,
+            vy: -0.25 - Math.random() * 0.45,
+            size: kind === 'spark' ? 5 + Math.random() * 5 : kind === 'ring' ? 5 + Math.random() * 6 : 2.5 + Math.random() * 4.5,
+            color: COLORS[i % COLORS.length],
+            alpha: 0.16 + Math.random() * 0.24,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.025,
+            phase: Math.random() * Math.PI * 2,
+            kind,
+          });
+        }
+
+        ribbons.length = 0;
+        for (let r = 0; r < 3; r++) {
+          ribbons.push({
+            color: COLORS[r % COLORS.length],
+            baseY: h * (0.28 + r * 0.24),
+            amp: 24 + r * 12,
+            freq: 0.0042 + r * 0.001,
+            speed: 0.008 + r * 0.003,
+            phase: r * 2.1,
+            alpha: 0.075,
+          });
+        }
+      };
+
+      resize();
+      seed();
+
+      const drawSpark = (x, y, size, angle) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const a = (i * Math.PI) / 2;
+          const b = a + Math.PI / 4;
+          const ox = Math.cos(a) * size;
+          const oy = Math.sin(a) * size;
+          const ix = Math.cos(b) * (size * 0.28);
+          const iy = Math.sin(b) * (size * 0.28);
+          if (i === 0) ctx.moveTo(ox, oy);
+          else ctx.lineTo(ox, oy);
+          ctx.lineTo(ix, iy);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      };
+
+      const render = (t) => {
+        if (!running) return;
+        ctx.clearRect(0, 0, w, h);
+
+        // Delicate flowing ink ribbons
+        ribbons.forEach((rb) => {
+          ctx.save();
+          ctx.strokeStyle = rb.color;
+          ctx.globalAlpha = rb.alpha;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 28) {
+            const y = rb.baseY + Math.sin(x * rb.freq + t * 0.0007 + rb.phase) * rb.amp;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Floating interactive particles
+        particles.forEach((p) => {
+          p.phase += 0.02;
+          p.angle += p.spin;
+          p.x += p.vx + Math.sin(p.phase) * 0.25;
+          p.y += p.vy;
+
+          // Cursor soft repel on desktop
+          if (mouse.active) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            const radius = 120;
+            if (dist > 0 && dist < radius) {
+              const force = (1 - dist / radius) * 1.9;
+              p.x += (dx / dist) * force;
+              p.y += (dy / dist) * force;
+            }
+          }
+
+          // Wrap seamlessly
+          if (p.y < -20) {
+            p.y = h + 16;
+            p.x = Math.random() * w;
+          }
+          if (p.x < -20) p.x = w + 16;
+          if (p.x > w + 20) p.x = -16;
+
+          ctx.save();
+          ctx.fillStyle = p.color;
+          ctx.strokeStyle = p.color;
+          ctx.globalAlpha = p.alpha * (0.75 + Math.sin(p.phase * 1.4) * 0.25);
+
+          if (p.kind === 'spark') {
+            drawSpark(p.x, p.y, p.size, p.angle);
+          } else if (p.kind === 'ring') {
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+
+        rafId = requestAnimationFrame(render);
+      };
+
+      const onMove = (e) => {
+        const rect = hero.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        mouse.active = true;
+      };
+      const onLeave = () => {
+        mouse.active = false;
+      };
+
+      hero.addEventListener('pointermove', onMove, { passive: true });
+      hero.addEventListener('pointerleave', onLeave, { passive: true });
+      window.addEventListener('resize', resize, { passive: true });
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(resize);
+        ro.observe(canvas);
+      }
+
+      // Pause when scrolled offscreen to save battery
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              if (!running) {
+                running = true;
+                rafId = requestAnimationFrame(render);
+              }
+            } else {
+              running = false;
+              if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+              }
+            }
+          });
+        });
+        io.observe(hero);
+      }
+
+      rafId = requestAnimationFrame(render);
+    });
+  })();
+</script>
+

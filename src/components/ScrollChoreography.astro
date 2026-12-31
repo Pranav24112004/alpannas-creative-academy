@@ -1,0 +1,134 @@
+---
+---
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduced) {
+    document.querySelectorAll<HTMLElement>('.reveal, .ruled-divider').forEach((el) => {
+      el.classList.add('is-visible');
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+  } else {
+    // 1. Scrubbed hero photo card: scales & tilts smoothly as you scroll away
+    document.querySelectorAll<HTMLElement>('[data-scrub-hero]').forEach((el) => {
+      const hero = el.closest('section') || el;
+      gsap.to(el, {
+        scale: 0.9,
+        rotation: 3.5,
+        y: -48,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
+      });
+    });
+
+    // 2. Scrubbed big horizontal watermark typography ("HANDWRITING", "CONFIDENCE", "CREATIVITY")
+    document.querySelectorAll<HTMLElement>('[data-watermark]').forEach((el) => {
+      const dir = el.dataset.watermark === 'right' ? 1 : -1;
+      const section = el.closest('section') || el;
+      gsap.fromTo(
+        el,
+        { xPercent: -14 * dir },
+        {
+          xPercent: 14 * dir,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        }
+      );
+    });
+
+    // 3. Springy ScrollTrigger card pops (scale 0.85 -> 1, y 50 -> 0, rotate ±2deg -> 0)
+    const revealEls = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
+    const animateReveal = (el: HTMLElement, idx: number) => {
+      if (el.dataset.gsapRevealed === '1') return;
+      el.dataset.gsapRevealed = '1';
+      el.classList.add('is-visible');
+      const isCard = el.matches('.card-lift, .review-card, figure') || Boolean(el.querySelector('.card-lift, .review-card'));
+      const rot = isCard ? (idx % 2 === 0 ? -2.2 : 2.2) : 0;
+      const delay = Math.min((idx % 4) * 0.08, 0.28);
+
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: 50, scale: 0.86, rotation: rot },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          rotation: 0,
+          duration: 0.78,
+          delay,
+          ease: 'back.out(1.35)',
+          clearProps: 'transform,opacity',
+        }
+      );
+    };
+
+    // Immediately show elements already visible in viewport on load (never stuck invisible)
+    const pending: HTMLElement[] = [];
+    revealEls.forEach((el, idx) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96 || rect.bottom <= 0) {
+        el.dataset.gsapRevealed = '1';
+        el.classList.add('is-visible');
+        gsap.set(el, { clearProps: 'transform,opacity' });
+      } else {
+        pending.push(el);
+        el.dataset.revealIdx = String(idx);
+      }
+    });
+
+    if (pending.length) {
+      ScrollTrigger.batch(pending, {
+        start: 'top 92%',
+        once: true,
+        onEnter: (batch) => {
+          batch.forEach((el, localIdx) => {
+            animateReveal(el as HTMLElement, localIdx);
+          });
+        },
+      });
+    }
+
+    // Ruled-line dividers draw cleanly on scroll
+    document.querySelectorAll<HTMLElement>('.ruled-divider').forEach((line) => {
+      ScrollTrigger.create({
+        trigger: line,
+        start: 'top 94%',
+        once: true,
+        onEnter: () => line.classList.add('is-visible'),
+      });
+    });
+
+    // Hard safety net: reveal any element scrolled past or below after resize
+    const ensureVisible = () => {
+      revealEls.forEach((el) => {
+        if (el.dataset.gsapRevealed === '1') return;
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < window.innerHeight) {
+          el.dataset.gsapRevealed = '1';
+          el.classList.add('is-visible');
+          gsap.set(el, { clearProps: 'transform,opacity' });
+        }
+      });
+    };
+    window.addEventListener('scroll', ensureVisible, { passive: true });
+    setTimeout(() => ScrollTrigger.refresh(), 400);
+  }
+</script>
+

@@ -1,0 +1,186 @@
+---
+import { SITE } from '../data/site.js';
+import { withBase } from '../utils/url.ts';
+---
+
+<div
+  id="aca-splash"
+  aria-hidden="true"
+  class="fixed inset-0 z-[100] pointer-events-auto overflow-hidden flex items-center justify-center"
+  style="display: none;"
+>
+  <!-- Staggered Twin Cream Panels with soft curved bottom -->
+  <div id="splash-panel-back" class="splash-panel absolute inset-0 bg-[#F3EBF5]"></div>
+  <div id="splash-panel-front" class="splash-panel absolute inset-0 bg-[#FBF8F3] shadow-2xl">
+    <svg
+      viewBox="0 0 1440 80"
+      preserveAspectRatio="none"
+      class="absolute left-0 right-0 -bottom-[79px] w-full h-20 block"
+      fill="#FBF8F3"
+    >
+      <path d="M0,0 L1440,0 L1440,20 Q720,95 0,20 Z" />
+    </svg>
+  </div>
+
+  <!-- Center Brand Reveal -->
+  <div id="splash-content" class="relative z-10 flex flex-col items-center text-center px-6 gap-3">
+    <div class="splash-logo w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white p-2 shadow-editorial border border-outline-variant">
+      <img
+        src={withBase(SITE.brand.logo.src)}
+        alt={SITE.brand.logo.alt}
+        width={SITE.brand.logo.width}
+        height={SITE.brand.logo.height}
+        class="w-full h-full object-contain"
+      />
+    </div>
+
+    <!-- Animated SVG Signature-Stroke Fountain-Pen Flourish -->
+    <svg viewBox="0 0 280 34" fill="none" class="w-56 sm:w-64 h-8 block" aria-hidden="true">
+      <path
+        id="splash-flourish"
+        d="M12 22 C54 4, 96 30, 140 16 C184 2, 226 28, 268 12"
+        stroke="url(#splash-grad)"
+        stroke-width="3.6"
+        stroke-linecap="round"
+        class="splash-flourish-path"
+      />
+      <defs>
+        <linearGradient id="splash-grad" x1="0" y1="0" x2="280" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0B3D91" />
+          <stop offset="55%" stop-color="#B8127A" />
+          <stop offset="100%" stop-color="#1C86C8" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <p class="splash-tagline font-script-accent text-xl sm:text-2xl text-accent">
+      {SITE.tagline}
+    </p>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const splash = document.getElementById('aca-splash');
+    const front = document.getElementById('splash-panel-front');
+    const back = document.getElementById('splash-panel-back');
+    const content = document.getElementById('splash-content');
+    if (!splash || !front || !back || !content) return;
+
+    const KEY = 'aca_splash_shown';
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let shown = false;
+    try {
+      shown = sessionStorage.getItem(KEY) === '1';
+    } catch {
+      shown = false;
+    }
+
+    const hardHide = () => {
+      splash.style.pointerEvents = 'none';
+      splash.style.display = 'none';
+    };
+
+    if (reduced || shown) {
+      hardHide();
+      return;
+    }
+
+    try {
+      sessionStorage.setItem(KEY, '1');
+    } catch {
+      // Ignore storage errors
+    }
+
+    // Show curtain immediately
+    splash.style.display = 'flex';
+    splash.classList.add('is-active');
+
+    // Begin dramatic twin-panel upward wipe at ~1.15s (completes ~1.85s)
+    const wipeTimer = setTimeout(() => {
+      splash.style.pointerEvents = 'none';
+      content.classList.add('is-leaving');
+      front.classList.add('is-wiping');
+      setTimeout(() => back.classList.add('is-wiping'), 110);
+    }, 1150);
+
+    // Guaranteed cleanup so site can NEVER get stuck behind the curtain
+    setTimeout(() => {
+      clearTimeout(wipeTimer);
+      hardHide();
+    }, 2050);
+  })();
+</script>
+
+<style is:global>
+  .splash-panel {
+    transform: translateY(0);
+    transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1);
+    will-change: transform;
+  }
+
+  .splash-panel.is-wiping {
+    transform: translateY(-112%);
+  }
+
+  #splash-content {
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #splash-content.is-leaving {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.95);
+  }
+
+  .splash-logo {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+
+  #aca-splash.is-active .splash-logo {
+    animation: splashLogoIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 40ms forwards;
+  }
+
+  @keyframes splashLogoIn {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .splash-flourish-path {
+    stroke-dasharray: 310;
+    stroke-dashoffset: 310;
+  }
+
+  #aca-splash.is-active .splash-flourish-path {
+    animation: splashDraw 0.78s cubic-bezier(0.65, 0, 0.35, 1) 280ms forwards;
+  }
+
+  @keyframes splashDraw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .splash-tagline {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+
+  #aca-splash.is-active .splash-tagline {
+    animation: splashType 0.75s cubic-bezier(0.22, 1, 0.36, 1) 440ms forwards;
+  }
+
+  @keyframes splashType {
+    from {
+      clip-path: inset(0 100% 0 0);
+      opacity: 0.5;
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+  }
+</style>
+

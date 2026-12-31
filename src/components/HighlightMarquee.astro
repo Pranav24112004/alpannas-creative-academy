@@ -1,0 +1,83 @@
+---
+interface Props {
+  variant?: 'navy' | 'blush';
+}
+
+const { variant = 'navy' } = Astro.props;
+
+const programsRow = [
+  { label: 'Handwriting Improvement', filled: true },
+  { label: 'Vedic Maths', filled: false },
+  { label: 'BrainyWood Memory', filled: true },
+  { label: 'Table Tricks', filled: false },
+  { label: 'Teacher Training', filled: true },
+  { label: 'Govt. Certified', filled: false },
+];
+
+const scriptsRow = [
+  'Cursive',
+  'Print',
+  'Hindi',
+  'Marathi',
+  'Speed Writing',
+  'Pune Hub',
+  'USA • Dubai • Norway • Singapore • Australia',
+];
+---
+
+<div
+  class={`marquee-wall relative w-full overflow-hidden py-4 flex flex-col gap-3 select-none border-y ${
+    variant === 'navy'
+      ? 'bg-primary text-white border-white/15'
+      : 'bg-surface-blush text-primary border-accent/20'
+  }`}
+  aria-label="Programs, scripts, and global student reach"
+>
+  <!-- Top Row: Scrolls LEFT -->
+  <div class="marquee-row overflow-hidden w-full">
+    <div class="marquee-track-left flex items-center whitespace-nowrap">
+      {[0, 1].map((dup) => (
+        <div class="flex items-center shrink-0 gap-3 pr-3" aria-hidden={dup === 1 ? 'true' : undefined}>
+          {programsRow.map((chip) => (
+            <span
+              class={`inline-flex items-center gap-2 px-5 py-2 rounded-full font-display text-sm sm:text-base font-bold tracking-wide transition-transform ${
+                chip.filled
+                  ? variant === 'navy'
+                    ? 'bg-accent text-white shadow-sm'
+                    : 'bg-primary text-white shadow-sm'
+                  : variant === 'navy'
+                    ? 'border border-white/45 text-white bg-white/5'
+                    : 'border-2 border-primary/35 text-primary bg-white/75'
+              }`}
+            >
+              <span class={chip.filled ? 'text-gold-bright' : variant === 'navy' ? 'text-gold-bright' : 'text-accent'} aria-hidden="true">✦</span>
+              <span>{chip.label}</span>
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Bottom Row: Scrolls RIGHT -->
+  <div class="marquee-row overflow-hidden w-full">
+    <div class="marquee-track-right flex items-center whitespace-nowrap">
+      {[0, 1].map((dup) => (
+        <div class="flex items-center shrink-0 gap-4 pr-4" aria-hidden={dup === 1 ? 'true' : undefined}>
+          {scriptsRow.map((label) => (
+            <span
+              class={`inline-flex items-center gap-2.5 px-4 py-1 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider ${
+                variant === 'navy'
+                  ? 'text-primary-container bg-white/10'
+                  : 'text-accent bg-white border border-accent/20'
+              }`}
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0" aria-hidden="true"></span>
+              <span>{label}</span>
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

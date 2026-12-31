@@ -1,0 +1,48 @@
+---
+import HeroCanvas from './HeroCanvas.astro';
+
+interface Props {
+  tone?: 'magenta' | 'blue' | 'gold';
+}
+
+const { tone = 'magenta' } = Astro.props;
+const primaryBlob =
+  tone === 'blue'
+    ? 'rgba(28, 134, 200, 0.16)'
+    : tone === 'gold'
+      ? 'rgba(217, 119, 6, 0.14)'
+      : 'rgba(184, 18, 122, 0.14)';
+const secondaryBlob =
+  tone === 'blue'
+    ? 'rgba(11, 61, 145, 0.12)'
+    : 'rgba(28, 134, 200, 0.14)';
+const tertiaryBlob =
+  tone === 'gold'
+    ? 'rgba(184, 18, 122, 0.09)'
+    : tone === 'blue'
+      ? 'rgba(217, 119, 6, 0.09)'
+      : 'rgba(11, 61, 145, 0.08)';
+---
+
+<div class="absolute inset-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
+  <div class="hero-paper-grid absolute inset-0"></div>
+  <!-- Live Interactive HTML5 Canvas Particles & Ink Ribbons -->
+  <HeroCanvas />
+
+  <!-- 3 Soft Morphing Watercolor / Ink Blobs -->
+  <div
+    class="wc-blob-1 absolute -top-20 -left-24 w-72 h-72 sm:w-96 sm:h-96 blur-3xl"
+    data-parallax="0.14"
+    style={`background: radial-gradient(circle, ${primaryBlob} 0%, transparent 70%);`}
+  ></div>
+  <div
+    class="wc-blob-2 absolute -bottom-24 -right-20 w-80 h-80 sm:w-[28rem] sm:h-[28rem] blur-3xl"
+    data-parallax="-0.1"
+    style={`background: radial-gradient(circle, ${secondaryBlob} 0%, transparent 70%);`}
+  ></div>
+  <div
+    class="wc-blob-3 absolute -bottom-20 left-[30%] w-64 h-64 sm:w-80 sm:h-80 blur-3xl"
+    data-parallax="0.09"
+    style={`background: radial-gradient(circle, ${tertiaryBlob} 0%, transparent 70%);`}
+  ></div>
+</div>

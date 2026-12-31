@@ -2,10 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import ContactSection from '../components/ContactSection.astro';
-import VideoCard from '../components/VideoCard.astro';
 import InkPhrase from '../components/InkPhrase.astro';
-import { SITE, GALLERIES, VIDEOS, FAQS, faqJsonLd, waLink } from '../data/site.js';
-import { withBase } from '../utils/url.ts';
+import HeroDecor from '../components/HeroDecor.astro';
+import HighlightMarquee from '../components/HighlightMarquee.astro';
+import { SITE, FAQS, faqJsonLd, waLink } from '../data/site.js';
 
 const benefits = [
   { title: 'Improve Memory', desc: 'Convert long chapters, dates, and definitions into vivid visual cues.', icon: 'psychology' },
@@ -20,66 +20,53 @@ const benefits = [
 <Layout
   title="BrainyWood Memory Techniques Classes | Alpannas Creative Academy"
   description="Scientific visual memory techniques to improve memory, focus, creativity & exam confidence without rote cramming. Live Online Classes worldwide and Offline Classes in Pune."
-  ogImage={SITE.heroes.brainywood.src}
-  preloadImage={SITE.heroes.brainywood.src}
+  ogImage={SITE.brand.logo.src}
   jsonLd={faqJsonLd(FAQS.brainywood)}
 >
   <!-- Hero -->
-  <section class="relative overflow-hidden bg-surface pt-10 pb-16 lg:pt-14 lg:pb-20">
-    <span class="ink-dot-a hidden sm:block absolute top-14 left-[5%] w-3 h-3 rounded-full bg-secondary/25 pointer-events-none" aria-hidden="true"></span>
-    <span class="ink-dot-b hidden lg:block absolute bottom-12 right-[6%] w-3.5 h-3.5 rounded-full bg-accent/20 pointer-events-none" aria-hidden="true"></span>
-    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="hero-enter lg:col-span-7 flex flex-col gap-5">
-        <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-secondary-container text-secondary-text text-xs font-bold uppercase tracking-wider">
-          BrainyWood Scientific Memory Program
-        </span>
-        <h1 class="font-display text-4xl sm:text-5xl font-bold text-primary leading-[1.08] text-balance">
-          <InkPhrase variant="arc" color="#1C86C8">Memory Technique</InkPhrase> Classes for Smarter, Stress-Free Learning
-        </h1>
-        <p class="text-base sm:text-lg text-on-surface-variant leading-relaxed">
-          Help your child remember answers, dates, diagrams, and concepts through structured visual memory — replacing stressful rote cramming with lasting confidence.
-        </p>
-        <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-surface-alt border border-primary/25 text-primary text-xs font-bold shadow-sm">
-          <span class="material-symbols-outlined text-base text-accent shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
-          <span>Authorized BrainyWood Franchise Partner</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-4 pt-1">
-          <a
-            href={waLink("Hello Alpana Ma'am, I would like to enquire about BrainyWood Memory Technique Classes.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="wa-pulse inline-flex items-center gap-2 bg-accent text-on-accent text-sm sm:text-base font-semibold px-7 py-3.5 rounded-full shadow-editorial hover:opacity-95 transition-opacity"
-          >
-            <span class="material-symbols-outlined text-lg" aria-hidden="true">chat</span>
-            <span>Enquire on WhatsApp</span>
-          </a>
-          <a href="#benefits" class="text-sm sm:text-base font-bold text-primary border-b-2 border-primary pb-0.5 hover:text-accent hover:border-accent transition-colors">
-            Explore 6 Benefits →
-          </a>
-        </div>
-        <p class="text-sm font-medium text-on-surface-variant">
-          Live Online Classes Worldwide &amp; Offline Classes in {SITE.address} · Flexible Timings
-        </p>
+  <section class="relative overflow-hidden bg-surface pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-outline-variant/60">
+    <HeroDecor tone="blue" />
+    <div class="hero-enter relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center gap-5">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-secondary-container text-secondary-text text-xs font-bold uppercase tracking-wider">
+        BrainyWood Scientific Memory Program
+      </span>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-primary leading-[1.1] text-balance">
+        <InkPhrase variant="arc" color="#1C86C8" sparkle={true}><span class="ink-gradient-sheen">Memory Technique</span></InkPhrase> Classes for Smarter, Stress-Free Learning
+      </h1>
+      <p class="text-base sm:text-lg text-on-surface-variant leading-relaxed max-w-2xl">
+        Help your child remember answers, dates, diagrams, and concepts through structured visual memory — replacing stressful rote cramming with lasting confidence.
+      </p>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-alt border border-primary/25 text-primary text-xs font-bold shadow-sm">
+        <span class="material-symbols-outlined text-base text-accent shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+        <span>Authorized BrainyWood Franchise Partner</span>
       </div>
-
-      <div class="lg:col-span-5 flex justify-center" data-parallax="0.06">
-        <div class="hero-settle rounded-3xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt max-w-xs w-full">
-          <img
-            src={withBase(SITE.heroes.brainywood.src)}
-            alt={SITE.heroes.brainywood.alt}
-            width={SITE.heroes.brainywood.width}
-            height={SITE.heroes.brainywood.height}
-            fetchpriority="high"
-            class="w-full h-auto aspect-[3/4] object-cover object-top"
-          />
-        </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 pt-1">
+        <a
+          href={waLink("Hello Alpana Ma'am, I would like to enquire about BrainyWood Memory Technique Classes.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="wa-pulse inline-flex items-center gap-2 bg-accent text-on-accent text-sm sm:text-base font-semibold px-7 py-3.5 rounded-full shadow-editorial hover:opacity-95 transition-opacity"
+        >
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">chat</span>
+          <span>Enquire on WhatsApp</span>
+        </a>
+        <a href="#benefits" class="text-sm sm:text-base font-bold text-primary border-b-2 border-primary pb-0.5 hover:text-accent hover:border-accent transition-colors">
+          Explore 6 Benefits →
+        </a>
       </div>
+      <p class="text-sm font-medium text-on-surface-variant">
+        Live Online Classes Worldwide &amp; Offline Classes in {SITE.address} · Flexible Timings
+      </p>
     </div>
   </section>
 
   <!-- 6 Student Benefits -->
-  <section id="benefits" class="bg-surface-alt py-16 lg:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+  <HighlightMarquee variant="navy" />
+  <section id="benefits" class="relative overflow-hidden bg-surface-alt py-16 lg:py-20">
+    <div class="watermark-word absolute top-6 left-0 text-primary/[0.045]" data-watermark="right" aria-hidden="true">
+      MEMORY
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
       <div class="max-w-2xl">
         <span class="text-xs font-bold uppercase tracking-wider text-accent">Core Outcomes</span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary mt-1">6 Student Benefits</h2>
@@ -99,8 +86,11 @@ const benefits = [
   </section>
 
   <!-- Comparison: Rote vs BrainyWood -->
-  <section class="bg-surface py-16 lg:py-20">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+  <section class="relative overflow-hidden bg-surface py-16 lg:py-20">
+    <div class="watermark-word absolute bottom-8 right-0 text-accent/[0.045]" data-watermark="left" aria-hidden="true">
+      FOCUS
+    </div>
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
       <div class="text-center max-w-2xl mx-auto">
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary">Why Brain Science Beats Rote Learning</h2>
       </div>
@@ -128,37 +118,14 @@ const benefits = [
     </div>
   </section>
 
-  <!-- Sessions Gallery & Video -->
-  <section class="bg-surface-blush py-16 lg:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
-      <div class="max-w-2xl">
-        <span class="text-xs font-bold uppercase tracking-wider text-accent">In Action</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary mt-1">Inside Our Sessions &amp; School Workshops</h2>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {GALLERIES.brainywood.slice(0, 3).map((img, i) => (
-            <figure class={`reveal card-lift rounded-2xl overflow-hidden shadow-card border border-outline-variant bg-surface ${i === 0 ? 'sm:col-span-2' : ''}`} style={`--reveal-delay: ${i * 75}ms;`}>
-              <img src={withBase(img.src)} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-auto aspect-[16/9] object-cover" />
-            </figure>
-          ))}
-        </div>
-
-        <div class="reveal card-lift lg:col-span-4 flex justify-center rounded-2xl" style="--reveal-delay: 120ms;">
-          {VIDEOS.brainywood.map((vid) => (
-            <VideoCard {...vid} />
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
   <FaqAccordion items={FAQS.brainywood} />
 
   <!-- About the Official Curriculum Callout -->
-  <section class="bg-surface py-12 lg:py-16 border-t border-outline-variant/60">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="relative overflow-hidden bg-surface py-12 lg:py-16 border-t border-outline-variant/60">
+    <div class="watermark-word absolute top-3 left-0 text-secondary/[0.05]" data-watermark="right" aria-hidden="true">
+      OFFICIAL
+    </div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="reveal bg-surface-alt rounded-3xl p-6 sm:p-8 border border-outline-variant border-l-4 border-l-primary shadow-card flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div class="flex flex-col gap-2 max-w-2xl">
           <span class="text-xs font-bold uppercase tracking-wider text-primary">About the Official Curriculum</span>
@@ -193,4 +160,3 @@ const benefits = [
     </p>
   </div>
 </Layout>
-

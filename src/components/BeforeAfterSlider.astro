@@ -114,21 +114,28 @@ const ratioStyle = `aspect-ratio: ${width} / ${height};`;
         setPos(Number(input.value));
       });
 
-      // One-time gentle handle nudge when slider enters viewport (~650ms)
+      // One-time bold auto-demo sweep when slider enters viewport (50 -> 25 -> 75 -> 50 over 1.4s)
       if (!reduced && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver(
           (entries, obs) => {
             entries.forEach((entry) => {
               if (!entry.isIntersecting || userInteracted) return;
               obs.disconnect();
-              const duration = 680;
+              const duration = 1400;
               const start = performance.now();
+              const easeInOut = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+
               const nudge = (now) => {
                 if (userInteracted) return;
                 const t = Math.min((now - start) / duration, 1);
-                // Smooth sine wave: 50 -> 36 -> 64 -> 50
-                const offset = Math.sin(t * Math.PI * 2) * 14 * (1 - t * 0.15);
-                const val = 50 - offset;
+                let val = 50;
+                if (t < 0.28) {
+                  val = 50 - 25 * easeInOut(t / 0.28);
+                } else if (t < 0.72) {
+                  val = 25 + 50 * easeInOut((t - 0.28) / 0.44);
+                } else {
+                  val = 75 - 25 * easeInOut((t - 0.72) / 0.28);
+                }
                 input.value = String(val.toFixed(1));
                 setPos(val);
                 if (t < 1) {
@@ -141,10 +148,10 @@ const ratioStyle = `aspect-ratio: ${width} / ${height};`;
               };
               setTimeout(() => {
                 if (!userInteracted) nudgeRaf = requestAnimationFrame(nudge);
-              }, 220);
+              }, 260);
             });
           },
-          { threshold: 0.45 }
+          { threshold: 0.35 }
         );
         io.observe(root);
       }

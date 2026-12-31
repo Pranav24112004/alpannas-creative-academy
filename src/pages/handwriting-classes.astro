@@ -5,6 +5,8 @@ import FaqAccordion from '../components/FaqAccordion.astro';
 import ContactSection from '../components/ContactSection.astro';
 import VideoCard from '../components/VideoCard.astro';
 import InkPhrase from '../components/InkPhrase.astro';
+import HeroDecor from '../components/HeroDecor.astro';
+import HighlightMarquee from '../components/HighlightMarquee.astro';
 import { SITE, BEFORE_AFTER_PAIRS, GALLERIES, VIDEOS, FAQS, faqJsonLd, waLink } from '../data/site.js';
 import { withBase } from '../utils/url.ts';
 
@@ -35,15 +37,14 @@ const benefits = [
 >
   <!-- Hero -->
   <section class="relative overflow-hidden bg-surface pt-10 pb-16 lg:pt-14 lg:pb-20">
-    <span class="ink-dot-a hidden sm:block absolute top-14 left-[5%] w-3 h-3 rounded-full bg-accent/20 pointer-events-none" aria-hidden="true"></span>
-    <span class="ink-dot-b hidden lg:block absolute bottom-12 right-[6%] w-3.5 h-3.5 rounded-full bg-secondary/25 pointer-events-none" aria-hidden="true"></span>
+    <HeroDecor tone="magenta" />
     <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="hero-enter lg:col-span-6 flex flex-col gap-5">
         <span class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-surface-blush text-accent text-xs font-bold uppercase tracking-wider">
           6 Scripts · Online &amp; Offline in {SITE.address}
         </span>
         <h1 class="font-display text-4xl sm:text-5xl font-bold text-primary leading-[1.08] text-balance">
-          <InkPhrase variant="sweep">Handwriting Improvement</InkPhrase> Classes · Online &amp; Offline
+          <InkPhrase variant="sweep" sparkle={true}><span class="ink-gradient-sheen">Handwriting Improvement</span></InkPhrase> Classes · Online &amp; Offline
         </h1>
         <p class="font-script-accent text-base text-accent">{SITE.subtitle}</p>
         <p class="text-base sm:text-lg text-on-surface-variant leading-relaxed">
@@ -68,7 +69,7 @@ const benefits = [
         </p>
       </div>
 
-      <div class="lg:col-span-6" data-parallax="0.06">
+      <div class="lg:col-span-6" data-tilt-hero data-scrub-hero>
         <div class="hero-settle relative rounded-3xl overflow-hidden shadow-editorial border border-outline-variant bg-surface-alt">
           <img
             src={withBase(SITE.heroes.handwriting.src)}
@@ -84,8 +85,12 @@ const benefits = [
   </section>
 
   <!-- All 6 Scripts -->
-  <section class="bg-surface-alt py-16 lg:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+  <HighlightMarquee variant="navy" />
+  <section class="relative overflow-hidden bg-surface-alt py-16 lg:py-20">
+    <div class="watermark-word absolute top-6 left-0 text-primary/[0.045]" data-watermark="right" aria-hidden="true">
+      SCRIPTS
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
       <div class="max-w-2xl">
         <span class="text-xs font-bold uppercase tracking-wider text-accent">Curriculum</span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary mt-1">All 6 Scripts We Teach</h2>
@@ -112,8 +117,11 @@ const benefits = [
   </section>
 
   <!-- Real Handwriting Transformations (All 5 Before/After Sliders) -->
-  <section id="transformations" class="bg-surface py-16 lg:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+  <section id="transformations" class="relative overflow-hidden bg-surface py-16 lg:py-20">
+    <div class="watermark-word absolute bottom-8 right-0 text-accent/[0.045]" data-watermark="left" aria-hidden="true">
+      PROGRESS
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="max-w-2xl">
           <span class="text-xs font-bold uppercase tracking-wider text-accent">Student Progress</span>
@@ -136,8 +144,11 @@ const benefits = [
   </section>
 
   <!-- 5 Key Benefits -->
-  <section class="bg-surface-blush py-16 lg:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+  <section class="relative overflow-hidden bg-surface-blush py-16 lg:py-20">
+    <div class="watermark-word absolute top-4 left-0 text-secondary/[0.055]" data-watermark="right" aria-hidden="true">
+      CONFIDENCE
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
       <div class="max-w-2xl">
         <span class="text-xs font-bold uppercase tracking-wider text-accent">Why Neat Writing Matters</span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-primary mt-1">The 5 Key Benefits</h2>
@@ -175,6 +186,35 @@ const benefits = [
             <figcaption class="px-4 py-3 text-sm font-semibold text-primary">Offline Classes in {SITE.address}</figcaption>
           </figure>
         ))}
+      </div>
+
+      <!-- Handwriting Classes Taken at School -->
+      <div>
+        <h3 class="font-display text-xl font-bold text-primary mb-1">Handwriting Classes Taken at School</h3>
+        <p class="text-sm text-on-surface-variant mb-4">
+          Guided classroom handwriting sessions conducted by {SITE.founder.name} for school students.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
+          {GALLERIES.schoolHandwriting.map((img, idx) => {
+            const isPortrait = img.height > img.width;
+            return (
+              <figure
+                class={`reveal card-lift rounded-2xl overflow-hidden shadow-card border border-outline-variant bg-surface-alt ${isPortrait ? '' : 'sm:col-span-2 lg:col-span-2'}`}
+                style={`--reveal-delay: ${(idx % 3) * 70}ms;`}
+              >
+                <img
+                  src={withBase(img.src)}
+                  alt={img.alt}
+                  width={img.width}
+                  height={img.height}
+                  loading="lazy"
+                  class={`w-full h-auto object-cover ${isPortrait ? 'aspect-[3/4]' : 'aspect-[16/9]'}`}
+                />
+                <figcaption class="px-4 py-2.5 text-xs font-bold text-primary">Handwriting Class at School</figcaption>
+              </figure>
+            );
+          })}
+        </div>
       </div>
 
       <!-- International Students -->
